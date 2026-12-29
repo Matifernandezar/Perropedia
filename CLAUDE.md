@@ -10,6 +10,7 @@ Lema: «Ciencia, conducta y curiosidades del mundo canino». Canal hermano de Ga
 - **Nunca:** publicar o programar en redes; leer, mostrar o pedir claves por chat; subir datos personales o secretos al repo; anunciar un MP4 que no se renderizó; tocar el repositorio de Gatopedia desde acá.
 - El **guion del usuario va textual**. Si una frase no tiene fuente o la duración no cierra, avisá con una propuesta y esperá.
 - Verificá cada afirmación contra la fuente antes de escribirla y anotala en `fuentes.md`.
+- **Este repositorio es público** (decisión del usuario, 2026-12-29): todo lo que se sube, incluidos los MP4 de Releases, lo ve cualquiera. Nada de datos personales, claves ni material de terceros sin permiso.
 
 ## 2. Reglas del canal
 - 1080×1920, 30 fps, **60 a 75 s** con la placa final (4 a 6 s) incluida. 170–185 palabras.
