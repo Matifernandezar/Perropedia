@@ -1,0 +1,125 @@
+{
+  "nombre": "Perropedia",
+  "nombreProvisional": false,
+  "usuario": "@perropedia",
+  "tema": "Perros: conducta, lenguaje corporal, razas, salud y convivencia, explicados con evidencia",
+  "lema": "Ciencia, conducta y curiosidades del mundo canino",
+  "idioma": "es-419",
+  "tratamiento": "vos",
+  "estiloDeHabla": "Español natural para Argentina y Latinoamérica: cálido, claro y sin modismos muy locales. Voseo suave; vocabulario entendible en toda la región.",
+  "formatos": {
+    "short": {
+      "ancho": 1080,
+      "alto": 1920,
+      "fps": 30,
+      "duracionObjetivoSeg": 68,
+      "duracionMaximaSeg": 75,
+      "duracionIdealSeg": [
+        60,
+        75
+      ],
+      "reglaDuracion": "Entre 60 y 75 s en total, con la placa de redes (4 a 6 s) incluida. Sin relleno ni voz acelerada.",
+      "palabrasObjetivo": [
+        170,
+        185
+      ]
+    },
+    "largo": {
+      "ancho": 1920,
+      "alto": 1080,
+      "fps": 30,
+      "duracionObjetivoSeg": 420,
+      "duracionMaximaSeg": 900,
+      "palabrasObjetivo": [
+        900,
+        1300
+      ]
+    }
+  },
+  "formatoPorDefecto": "short",
+  "voz": {
+    "elegida": false,
+    "voiceId": "1WXz8v08ntDcSTeVXMN2",
+    "nombre": "Malena Tango - Storyteller",
+    "descripcion": "PROVISORIA: voz de la biblioteca de ElevenLabs, mujer adulta, acento argentino (porteño), clara y melodiosa. Es la misma del canal hermano.",
+    "modelo": "eleven_v4",
+    "modeloApi": "eleven_v4",
+    "modeloApiAlternativo": "eleven_multilingual_v2",
+    "ajustesApi": {
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "style": 0.2,
+      "use_speaker_boost": true
+    },
+    "candidatas": [
+      {
+        "voiceId": "p7AwDmKvTdoHTBuueGvP",
+        "nombre": "Malena — Conversacional & Dinámica",
+        "acento": "rioplatense",
+        "nota": "Joven, cálida y conversacional"
+      },
+      {
+        "voiceId": "jIgvw3W75cbd6IP0JYwL",
+        "nombre": "Mauricio",
+        "acento": "argentino",
+        "nota": "Cálido y seguro; explicativo"
+      },
+      {
+        "voiceId": "n0bF9TsFNliKzI7wyJ2H",
+        "nombre": "Carlos",
+        "acento": "argentino",
+        "nota": "Narrador pausado, educativo"
+      },
+      {
+        "voiceId": "wW8LJCzyKXPO6ftZkssL",
+        "nombre": "Matías",
+        "acento": "argentino",
+        "nota": "Joven, natural, de redes"
+      },
+      {
+        "voiceId": "yFykvY9iSJewrANOC0cU",
+        "nombre": "Cande",
+        "acento": "argentino (porteño)",
+        "nota": "Joven, cercana, conversacional"
+      },
+      {
+        "voiceId": "WMpAKHr8NOKA29XOHZkk",
+        "nombre": "Mateo",
+        "acento": "latino neutro",
+        "nota": "Creador de contenido, conversacional"
+      },
+      {
+        "voiceId": "attjAvEwtUIAm108to6B",
+        "nombre": "Andrea",
+        "acento": "latino neutro",
+        "nota": "Clara, cálida y dinámica"
+      }
+    ],
+    "nota": "Antes de la primera narración, preguntar al usuario si Perropedia usa esta voz u otra (ver candidatas), y recién ahí poner \"elegida\": true."
+  },
+  "personaje": {
+    "nombre": "Perro de estudio",
+    "descripcion": "PENDIENTE. PerroEstudio3D: perro 3D sólido y expresivo, a construir en herramientas/3d/caninos.py con el primer video (especificación en la skill, references/estudio-3d.md). Nombre a definir con el usuario."
+  },
+  "render": {
+    "codec": "h264",
+    "crf": 18,
+    "x264Preset": "veryfast",
+    "jpegCalidad": 95
+  },
+  "aviso": "Contenido educativo. No reemplaza la consulta con un veterinario.",
+  "redes": [
+    {
+      "red": "instagram",
+      "nombre": "Instagram",
+      "usuario": "@perropedia"
+    },
+    {
+      "red": "youtube",
+      "nombre": "YouTube",
+      "usuario": "@perropedia"
+    }
+  ],
+  "redesPendientes": "@perropedia es PROVISORIO en Instagram y YouTube. Confirmar los dos con el usuario antes del primer render final; al confirmarlos, corregir `usuario` y `redes`, poner \"usuarioConfirmado\": true y dejar este campo vacío.",
+  "usuarioConfirmado": false
+}

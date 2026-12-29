@@ -1,0 +1,30 @@
+{
+  "id": "AAAA-MM-DD-tema",
+  "formato": "short",
+  "mostrarSubtitulos": true,
+  "mostrarGuias": false,
+  "acabado": true,
+  "subtitulosBanda": true,
+  "marcaDeAgua": true,
+  "colorSubtitulo": "#F5A524",
+  "escenas": [
+    {
+      "id": "gancho",
+      "tipo": "animada",
+      "componente": "TEMA/gancho",
+      "narracion": "Frase exacta de la escena uno: el gancho."
+    },
+    {
+      "id": "desarrollo",
+      "tipo": "animada",
+      "componente": "TEMA/desarrollo",
+      "narracion": "Frase exacta de la escena siguiente, y así con todas las del prompt."
+    },
+    {
+      "id": "cierre",
+      "tipo": "animada",
+      "componente": "TEMA/cierre",
+      "narracion": "Pregunta votable, y seguinos en Perropedia."
+    }
+  ]
+}
