@@ -38,10 +38,10 @@
   },
   "formatoPorDefecto": "short",
   "voz": {
-    "elegida": false,
+    "elegida": true,
     "voiceId": "1WXz8v08ntDcSTeVXMN2",
     "nombre": "Malena Tango - Storyteller",
-    "descripcion": "PROVISORIA: voz de la biblioteca de ElevenLabs, mujer adulta, acento argentino (porteño), clara y melodiosa. Es la misma del canal hermano.",
+    "descripcion": "Voz de la biblioteca de ElevenLabs, mujer adulta, acento argentino (porteño), clara y melodiosa. Es la misma del canal hermano.",
     "modelo": "eleven_v4",
     "modeloApi": "eleven_v4",
     "modeloApiAlternativo": "eleven_multilingual_v2",
@@ -95,7 +95,7 @@
         "nota": "Clara, cálida y dinámica"
       }
     ],
-    "nota": "Antes de la primera narración, preguntar al usuario si Perropedia usa esta voz u otra (ver candidatas), y recién ahí poner \"elegida\": true."
+    "nota": "Confirmada por el usuario el 2026-12-30."
   },
   "personaje": {
     "nombre": "Perro de estudio",
