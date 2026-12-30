@@ -212,7 +212,6 @@ class LivingLadea(TomaPerro):
 class LivingBosteza(TomaPerro):
     """Echado en la cama, bosteza, se relame y apoya la cabeza."""
     seg = 5.4
-    fps = 15
 
     def armar(self):
         P.living_dia(cama=True)

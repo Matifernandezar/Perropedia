@@ -4,7 +4,7 @@
 #   Formato de la lista: toma:paso:k (paso 2 = la mitad de los cuadros, para movimientos lentos, completando solo los tramos rápidos; k 2 = tomas a 15 por segundo)
 cd "$(dirname "$0")"; D=$1; shift; OUT=../../producciones/_biblioteca/3d; mkdir -p "$D" "$OUT"; PY=${PY:-python3}
 LISTA="parque_trota:1:1 living_ladea:2:1 cola_amistosa:1:1 patio_ladra:1:1 cola_miedo:2:1 cola_alerta:1:1 parque_juego:1:1 cara_grunido:1:1 cara_ballena:2:1
-patio_sacude:1:1 consultorio_pata:2:1 living_bosteza:1:2 familia:1:2 maqueta_hocicos:1:2 juguetes:1:2 consultorio_mesa:1:2 cara_relame:1:1 vereda_paseo:1:1
+patio_sacude:1:1 consultorio_pata:2:1 living_bosteza:2:1 familia:1:2 maqueta_hocicos:1:2 juguetes:1:2 consultorio_mesa:1:2 cara_relame:1:1 vereda_paseo:1:1
 living_panza:2:1 patio_bebe:1:1 vereda_olfatea:2:1 parque_retrato:1:1"
 for x in $LISTA; do
   IFS=: read -r T P K <<< "$x"
