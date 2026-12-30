@@ -58,7 +58,7 @@ def main():
     ap.add_argument("--dens", type=float, default=1.0)
     ap.add_argument("--rebote-difuso", type=int, default=1)
     ap.add_argument("--parte", default="0/1", help="k/n: reparte los cuadros entre n procesos")
-    ap.add_argument("--blend", help="guarda la escena editable en ese archivo, sin renderizar (conviene --dens 0.2)")
+    ap.add_argument("--blend", help="guarda la escena editable en ese archivo, sin renderizar (conviene --dens 0.08)")
     a = ap.parse_args()
     os.environ["DENS"] = str(a.dens)
     mod = importlib.import_module(a.modulo)

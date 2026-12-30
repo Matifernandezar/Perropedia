@@ -31,7 +31,7 @@ Cada video tiene su módulo `tomas_<tema>.py` con `class MiToma(Toma)` (`n` cuad
 cd herramientas/3d
 ~/bl/bin/python rodaje.py tomas_cola prueba gancho --escala 34 --spp 4 --dens 0.4 --cuadros 40   # vista rápida
 ~/bl/bin/python rodaje.py tomas_cola fin gancho --hilos 2 --paso 2 --spp 6 --escala 90           # final (base 720×1280)
-~/bl/bin/python rodaje.py tomas_cola fin gancho --dens 0.2 --blend ../../producciones/<id>/blender/gancho.blend
+~/bl/bin/python rodaje.py tomas_cola fin gancho --dens 0.08 --blend ../../producciones/<id>/blender/gancho.blend
 bash montar.sh fin ../../producciones/<id>/recursos/3d gancho 2                                  # → 3d-gancho.mp4
 ```
 1 unidad = 10 cm; el personaje mira a +x; piso en z = 0. En Remotion: `Montaje3D` del kit, enganchado a la voz con `useMomento`.
