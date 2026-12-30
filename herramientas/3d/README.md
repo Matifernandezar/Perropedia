@@ -22,7 +22,7 @@ python3.13 -m venv ~/bl && ~/bl/bin/pip install -q bpy==5.3.1 numpy scipy scikit
 | `escenarios_perro.py` | **Escenarios y objetos** a escala del perro: parque, vereda, patio, living, consultorio, estudio |
 | `maquetas_perro.py` | Maquetas didácticas **opacas**: hocico largo y corto cortados por la mitad, con mueble de exhibición |
 | `tomas_perro.py` | **22 tomas listas**; buen punto de partida para las de un video |
-| `rapidos.py` | Lista los tramos con movimiento rápido, que necesitan todos los cuadros reales |
+| `rapidos.py` | Lista los tramos con movimiento rápido, que necesitan todos los cuadros reales; `--faltan <toma>` da los cuadros listos para `rodaje.py --cuadros` |
 | `montar.sh` | PNG → MP4 de 1080×1920; con `k = 2` agrega un cuadro intermedio |
 
 ## Usar
@@ -51,6 +51,6 @@ Con un animal con pelo, ≈ 15 s por cuadro; sin animal, ≈ 8 s. Dos procesos c
 - Ojos de frente: usar `mirar_a`; con `mirar` fijo cada ojo mira para su lado.
 - Los subtítulos van en y ≈ 1430: usar `sube` en la toma para correr el encuadre sin deformar.
 - Colores de luz lavados: `s["colores_vivos"] = 1` antes de `configurar()`.
-- Movimientos rápidos con `--paso 2`: el cuadro intermedio sale con «fantasmas». Renderizar esos cuadros de verdad (`rapidos.py` los lista) y volver a montar.
+- Movimientos rápidos con `--paso 2`: el cuadro intermedio sale con «fantasmas». Renderizar esos cuadros de verdad (`rapidos.py <carpeta> --faltan <toma>`) y volver a montar; `biblioteca.sh` ya lo hace solo.
 - Menos de `--escala 90` en el final se ve blando.
 - Un clip que avanza menos de un cuadro por cuadro de video se ve a tirones: dar más índices o más cuadros intermedios.
