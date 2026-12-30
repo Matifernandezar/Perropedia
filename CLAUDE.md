@@ -43,6 +43,14 @@ Antes de crear algo, buscalo acá. Todo lo reutilizable que hagas (perro, gesto,
 - **Escenarios de Perropedia** `herramientas/3d/escenarios_perro.py` (a escala del perro, luminosos, con sus luces): `parque(hora="mediodia"|"tarde")`, `vereda`, `patio` (con cucha), `living_dia(cama=…)`, `consultorio_perro(mesa=…)`, `estudio(tono, con_pedestal)`. **Objetos:** `comedero, bebedero, pelota, soga, mordillo, peluche, cama_perro, cucha, pedestal, banco, arbol, maceta, Correa`. Luces: `tres_puntos`, `sol`, `cielo`.
 - **Maquetas opacas** `herramientas/3d/maquetas_perro.py`: `maqueta_hocico(ficha)` (cabeza cortada por la mitad: vía aérea turquesa, tramo angosto rojo-naranja si el hocico es corto), `exhibidor([ficha, ficha])` (mueble de museo para comparar) y `puntos_hocico` (dónde poner rótulos). Es un esquema de proporciones: lo que se diga de cada parte sale de la fuente del episodio.
 - **Tomas listas** `herramientas/3d/tomas_perro.py` (22): `parque_trota, parque_juego, parque_retrato, vereda_paseo, vereda_olfatea, patio_sacude, patio_bebe, patio_ladra, living_ladea, living_bosteza, living_panza, consultorio_pata, cola_amistosa, cola_alerta, cola_miedo, cara_ballena, cara_grunido, cara_relame, familia, maqueta_hocicos, juguetes, consultorio_mesa`. Con otro perro: `PERRO=labrador python rodaje.py tomas_perro …`. Clips ya renderizados: `producciones/_biblioteca/3d/` (ver su `README.md`): **copiarlos, no volver a renderizar**.
+- **Lenguaje corporal y experimento de la cola** (episodio «Mueve la cola»):
+  - `caninos.py` → fichas `gris` (pelo corto), `rosca` (cola enroscada) y `rabon` (casi sin cola) en `FAMILIA`.
+  - `escenarios_perro.py` → `Piernas` (persona de la cintura para abajo; `poner(pos, giro)`), `recinto_prueba()` (sala de ensayo con abertura al fondo), `camara_filmacion(c, hacia, t)` (cámara en brazo) y `Pantalla` (pantalla luminosa con un perro en silueta opaca, `.D`). `cosas3d.py` → `Mano(largo=…)` = largo de la manga.
+  - `maquetas_perro.py` → `MaquetaCerebro(pos, t)` + `tirar(k)`: dos mitades opacas de color con cables cruzados que mueven una cola (control del lado contrario).
+  - `tomas_cola.py` (15 tomas): `gancho, detalle, tieso, retira, saludo, cuerpo, lado, llega, bari, bhumano, bperro, cerebro, pantalla, ansioso, colas`. Clips en `producciones/2026-12-30-mueve-la-cola/recursos/3d/`.
+  - Kit `lenguaje` → `ArcoCola` (flecha curva que marca para dónde va la cola), `SoloAca` (oscurece todo menos un óvalo) y `ChipTachado`. `Plano` y `Flecha` en `cola/escenas.tsx`.
+- **Render de un episodio** `herramientas/3d/episodio.sh`: vuelta 1 = todas las tomas a medio paso en calidad final (alcanza para el borrador, la mitad del tiempo); vuelta 2 = completa los cuadros que faltan. Se puede cortar y relanzar.
+- **Música** `cuerdas-pulsadas` (16 s, bucle sin costura; `video.json → musica`, volumen 0,05).
 - **Montaje:** `Montaje3D`, `Clip3D` y `Toma3D` (kit `montaje` y `tresd`): clips 3D enganchados a la voz.
 - **Rótulos:** `ChipLuz`, `CalloutLuz`, `PasosLuz`, `MarcadorGuardado` (kit `rotulos`), `Aparecer`, `Sello`, `Tachado` (kit `efectos`), `VotacionAB`, `VotacionLado` (kit `votacion`), `Contador`, `BarraDato` (kit `graficos`), `TermometroFelino` (kit `calor`; pasarle los rangos del perro), `PortadaShort` (kit `portada`).
 - **Enganche con la voz:** `useMomento("palabra")`, `Sfx`, `SfxBucle`, `conNivelSfx` (`src/especiales/comun.tsx`).
@@ -56,6 +64,9 @@ Antes de crear algo, buscalo acá. Todo lo reutilizable que hagas (perro, gesto,
 - EEVEE se cae en la nube (no hay placa de video): usar Cycles. En Blender 5.x el motor se llama `BLENDER_EEVEE`, no `BLENDER_EEVEE_NEXT`.
 - Tareas largas en segundo plano, con `timeout`; el rodaje saltea lo ya hecho, así que se puede relanzar.
 - Lo rápido (cola que se mueve, pelota, salto) necesita todos los cuadros reales: con cuadros intermedios deja «fantasmas».
+- Muestreo antes del render final: `--escala 30 --spp 4 --dens 0.12` y un cuadro de cada nueve (≈ 2 s por cuadro) alcanza para juzgar el movimiento de una toma.
+- `scripts/cuadros.sh`: hasta dos a la vez; con tres se pisan la caché y una falla.
+- En `episodio.sh`, `retira`, `saludo` y todo lo que tenga la cola en movimiento van con modo `todos`.
 - Red de la nube: responden PubMed (`eutils.ncbi.nlm.nih.gov`), `petmd.com` y `vet.cornell.edu`; varias webs veterinarias están bloqueadas.
 
 ## 7. Ahorro de tokens
@@ -64,3 +75,4 @@ Una sola hoja de cuadros por revisión (`bash scripts/cuadros.sh`). `npx tsc --n
 ## 8. Historial
 - 2026-12-29: repositorio armado a partir de la fábrica de Gatopedia, sin escenas ni sonidos de gatos. Compila, pasó la prueba de render y la cadena completa con un borrador (voz estimada, sincronía, frenos de voz y arrobas, `--blend`). Todavía no hay ningún video producido.
 - 2026-12-30: voz confirmada, nueve sonidos de perro generados, `PerroEstudio3D` construido (`caninos.py`) con 7 perros, 12 poses y 20 animaciones, 6 escenarios con objetos, una maqueta de hocicos y 22 tomas de biblioteca. Los 22 clips finales (1080×1920) ya están en `producciones/_biblioteca/3d/`: copiarlos, no volver a renderizarlos.
+- 2026-12-30, episodio 1 `2026-12-30-mueve-la-cola` («Mueve la cola, pero no quiere que lo toques»): fuentes, guion (183 palabras, ≈ 64 s + 2,4 s de placa), 15 tomas nuevas, 10 escenas `cola/` y música. Render de clips en marcha. **Falta el OK del usuario para generar la voz** y los arrobas definitivos para la entrega.
