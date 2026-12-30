@@ -13,7 +13,7 @@ Salen de `herramientas/3d/tomas_perro.py`. Para completar los que falten: `PY=~/
 | `vereda_olfatea` | Olfatea las baldosas | `olfateo-perro` |
 | `patio_sacude` | Sacudida de cabeza a cola | `sacudida-perro` |
 | `patio_bebe` | Toma agua del bebedero | `toma-agua-perro` |
-| `patio_ladra` | Dos ladridos, a los 0,70 y 1,15 s | `ladrido-cercano` |
+| `patio_ladra` | Dos ladridos, a los 0,70 y 1,15 s | `ladrido-cercano` desde 0,68 s y cortado a los 0,9 s (el sonido trae un tercer ladrido) |
 | `living_ladea` | Inclina la cabeza para un lado y para el otro | — |
 | `living_bosteza` | Bosteza y apoya la cabeza en su cama | `gemido-perro` bajo |
 | `living_panza` | Panza arriba en la alfombra | — |
