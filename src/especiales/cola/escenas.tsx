@@ -6,7 +6,7 @@ import canal from "../../../config/canal.json";
 import { conNivelSfx, useMomento } from "../comun";
 import { useEscena } from "../../video/contexto";
 import { COLOR } from "../../marca/tema";
-import { ArcoCola, BordeAlarma, CalloutLuz, ChipLuz, ChipTachado, CorazonLatido, Contador, CURVA, Pildora, Aparecer, PlacaFinal, Sacudida, SoloAca, TarjetaVotoLado, Tinta, Toma3D, faseAcelerada, tramoK } from "../kit";
+import { ArcoCola, BordeAlarma, CalloutLuz, ChipLuz, ChipTachado, CorazonLatido, Contador, CURVA, Pildora, Aparecer, PlacaFinal, Sacudida, SoloAca, TarjetaVotoLado, Tinta, recorrerToma, Toma3D, faseAcelerada, tramoK } from "../kit";
 
 const { Sfx, SfxBucle } = conNivelSfx(0.5);
 const AMBAR = COLOR.lima;
@@ -21,13 +21,13 @@ const CLIPS = {
 } as const;
 
 // Un plano: se ve entre `en` y `hasta`; `c0` = cuadro del clip con el que entra (corre a velocidad real); `bucle` lo repite.
-const Plano: React.FC<{ clip: keyof typeof CLIPS; en?: number; hasta?: number; c0?: number; velocidad?: number; bucle?: boolean; zoom?: number; foco?: [number, number]; golpe?: boolean }> = ({ clip, en = 0, hasta = 1e6, c0 = 0, velocidad = 1, bucle = false, zoom = 1, foco = [540, 800], golpe = true }) => {
+const Plano: React.FC<{ clip: keyof typeof CLIPS; en?: number; hasta?: number; c0?: number; velocidad?: number; bucle?: boolean; zoom?: number; foco?: [number, number]; golpe?: boolean; tramos?: [number, number][] }> = ({ clip, en = 0, hasta = 1e6, c0 = 0, velocidad = 1, bucle = false, zoom = 1, foco = [540, 800], golpe = true, tramos }) => {
   const f = useCurrentFrame();
   if (f < en || f >= hasta) return null;
   const [n, k] = CLIPS[clip];
   const t = ((f - en) * velocidad) / k + c0;
   const z = zoom * (1 + (golpe && en > 0 ? 0.05 * (1 - tramoK(f, en, en + 9, CURVA.entra)) : 0));
-  return <Toma3D toma={{ src: `3d/3d-${clip}.mp4`, n, k }} c={bucle ? t % (n - 1) : t} zoom={z} foco={foco} />;
+  return <Toma3D toma={{ src: `3d/3d-${clip}.mp4`, n, k }} c={tramos ? recorrerToma(f, tramos) : bucle ? t % (n - 1) : t} zoom={z} foco={foco} />;
 };
 
 // ---------- 1. gancho ----------
@@ -246,10 +246,13 @@ const Flecha: React.FC<{ color: string; izquierda?: boolean }> = ({ color, izqui
 export const Cierre: React.FC = () => {
   const f = useCurrentFrame();
   const [llegues, mira, der, izq, con] = [useMomento("llegues", 0.06), useMomento("miralo", 0.18), useMomento("derecha", 0.4), useMomento("izquierda", 0.48), useMomento("Contanos", 0.56)];
+  // La cola llega a la derecha justo en «derecha» (cuadro 152 del clip) y a la izquierda justo en «izquierda» (164 + 24 por vaivén).
+  const vueltas = 24 * Math.max(0, Math.round((izq - der - 13) / 24));
+  const tramos: [number, number][] = [[der - 72, 78], [der + 2, 150], [der + 8, 154], [izq + 3, 162 + vueltas], [izq + 9, 166 + vueltas], [izq + 9 + 61 - vueltas, 227]];
   return (
     <AbsoluteFill>
       <Plano clip="llega" hasta={mira} c0={Math.max(0, 66 - mira)} />
-      <Plano clip="lado" en={mira} hasta={con + 10} c0={78} />
+      <Plano clip="lado" en={mira} hasta={con + 10} tramos={tramos} />
       <TarjetaVotoLado letra="A" texto="DERECHA" icono={<Flecha color={AMBAR} />} color={AMBAR} borde={AMBAR} desde={der} x={795} y={400} ancho={400} alto={300} elegida={tramoK(f, der, der + 6) * (1 - tramoK(f, izq, izq + 6))} />
       <TarjetaVotoLado letra="B" texto="IZQUIERDA" icono={<Flecha color={ACERO} izquierda />} color={ACERO} borde={ACERO} desde={izq} x={285} y={400} ancho={400} alto={300} elegida={tramoK(f, izq, izq + 6)} />
       {f >= con && <div style={{ position: "absolute", inset: 0, opacity: tramoK(f, con, con + 10) }}><AbsoluteFill style={{ filter: "blur(16px)", scale: "1.08" }}><Plano clip="parque_retrato" en={con} bucle golpe={false} /></AbsoluteFill></div>}
