@@ -113,7 +113,12 @@ CHICO = ficha(pelaje=BLANCO_MARRON, tamano=1.25, hocico=0.80, patas=0.86, cabeza
 CHATO = ficha(pelaje=BAYO, tamano=1.25, hocico=0.20, hocico_ancho=1.28, orejas="caida", oreja_largo=0.62, cola="enroscada", cola_largo=0.62, patas=0.74, largo=0.88, grueso=1.24, cabeza=0.58, ojo=1.10, mascara=0.95, belfo=1.25, pelo=0.55, collar=(0.03, 0.36, 0.36))
 LABRADOR = ficha(pelaje=CHOCOLATE, tamano=2.3, orejas="caida", hocico_ancho=1.12, grueso=1.12, pelo=0.6, cabeza=0.49, collar=(0.80, 0.56, 0.22))
 MAYOR = ficha(canas=1.0, grueso=1.07, collar=(0.030, 0.100, 0.200))
-FAMILIA = dict(mestizo=MESTIZO, cachorro=CACHORRO, grande=GRANDE, chico=CHICO, chato=CHATO, labrador=LABRADOR, mayor=MAYOR)
+GRIS_CORTO = Pelaje((0.150, 0.140, 0.138), (0.085, 0.080, 0.082), (0.30, 0.285, 0.28), "liso", iris=(0.46, 0.30, 0.10), trufa=(0.040, 0.034, 0.034), oreja=(0.078, 0.072, 0.073))
+CANELA = Pelaje((0.50, 0.215, 0.070), (0.36, 0.130, 0.038), (0.93, 0.83, 0.66), oreja=(0.36, 0.130, 0.038))
+GRIS = ficha(pelaje=GRIS_CORTO, tamano=2.15, orejas="caida", pelo=0.5, cola_largo=0.95, collar=(0.80, 0.56, 0.22))
+ROSCA = ficha(pelaje=CANELA, tamano=1.75, orejas="erguida", oreja_largo=0.86, cola="enroscada", hocico=0.86, grueso=1.10, patas=0.95, pelo=1.15, collar=(0.03, 0.36, 0.36))  # cola enroscada sobre el lomo
+RABON = ficha(pelaje=NEGRO_FUEGO, tamano=1.7, orejas="semicaida", cola="corta", cola_largo=0.42, hocico=0.92, grueso=1.12, patas=0.92, pelo=0.7, collar=(0.60, 0.42, 0.20))  # casi sin cola
+FAMILIA = dict(mestizo=MESTIZO, cachorro=CACHORRO, grande=GRANDE, chico=CHICO, chato=CHATO, labrador=LABRADOR, mayor=MAYOR, gris=GRIS, rosca=ROSCA, rabon=RABON)
 
 # ---------- esqueleto en reposo (parado) ----------
 J0 = dict(

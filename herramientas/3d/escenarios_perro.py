@@ -2,7 +2,7 @@
 
 Todos se miran desde −y hacia +y, con el protagonista cerca del origen y el piso en z = 0. Cada uno trae sus luces.
   `estudio, parque, vereda, patio, living_dia, consultorio_perro` + objetos: `comedero, bebedero, pelota, soga, mordillo, peluche, cama_perro, cucha,
-  pedestal, banco, arbol, maceta, Correa`."""
+  pedestal, banco, arbol, maceta, Correa, Piernas (persona), camara_filmacion, recinto_prueba, Pantalla`."""
 import numpy as np, bpy
 import gato3d as g, estudio as e, escenarios3d as X
 from gato3d import A, suave
@@ -425,6 +425,121 @@ class Correa:
             bpy.data.objects.remove(self.ob, do_unlink=True)
         self.ob = X.tubo(P, self.r, self.m, 10, "correa")
         return self.ob
+
+
+class Piernas:
+    """Persona de la cintura para abajo (a la altura de los ojos del perro no hace falta más): jean, zapatillas sin marca y borde de la remera.
+    Parada en `pos`, mira hacia `giro` (0 = +x). `poner(pos, giro)` la mueve. Para la mano, `cosas3d.Mano` con la misma `manga`."""
+
+    def __init__(self, pos=(0, 0, 0), giro=0.0, jean=(0.045, 0.095, 0.185), zapa=CREMA, remera=AMBAR, separa=1.15, paso=0.5):
+        import cosas3d as K
+        self.r = K.vacio("persona")
+        r_ = np.random.default_rng(5)
+        mj = X.mat_ruido("jean", tuple(x * 0.72 for x in jean), jean, 7, 0.92, 0.35)
+        mz, ms, ml = X._tela("zapa", zapa), e.mat("suela", (0.90, 0.88, 0.83), 0.6), e.mat("cordon_z", (0.93, 0.92, 0.88), 0.8)
+        t = np.linspace(0, 1, 90)
+
+        def zapa_sdf(q):
+            d = g.smin(g.elip(q, (0.05, 0, 0.62), (0.72, 0.50, 0.62)), g.elip(q, (1.05, 0, 0.42), (0.98, 0.52, 0.42)), 0.35)
+            d = g.smin(d, g.caps(q, A(-0.12, 0, 0.6), A(-0.18, 0, 1.25), 0.44, 0.40), 0.18)
+            return np.maximum(d, 0.10 - q[..., 2])
+
+        def suela_sdf(q):
+            d = np.minimum(g.elip(q, (0.05, 0, 0.16), (0.82, 0.60, 0.6)), g.elip(q, (1.08, 0, 0.16), (1.08, 0.62, 0.6)))
+            return np.maximum(np.maximum(d, q[..., 2] - 0.27), 0.0 - q[..., 2])
+
+        z1, z2 = g.malla(zapa_sdf, (-0.9, -0.7, 0.0), (2.2, 0.7, 1.8), 0.045), g.malla(suela_sdf, (-1.0, -0.8, -0.05), (2.3, 0.8, 0.5), 0.040)
+        for s in (-1, 1):
+            dx = paso * s * 0.5
+            for (v, c, _), m, n in ((z1, mz, "zapatilla"), (z2, ms, "suela")):
+                e.malla_ob(n, v * A(1, 1, 1) + A(dx, s * separa, 0), c, m, padre=self.r)
+            for k in range(4):
+                x = 0.52 + 0.20 * k
+                h = 0.94 - 0.15 * k
+                u = np.linspace(-1, 1, 9)
+                X.tubo(np.stack([dx + x + 0.04 * u, s * separa + 0.30 * u, h - 0.13 * u * u + 0.03], 1), 0.040, ml, 8, "cordon_z").parent = self.r
+            P = np.stack([dx * (1 - t) - 0.10 + 0.32 * np.sin(np.pi * t) * 0.8, s * (separa - 0.10 * t), 0.72 + 8.2 * t], 1)
+            ra = 0.74 + 0.10 * np.exp(-((t - 0.50) / 0.10) ** 2) + 0.26 * t ** 1.6 + 0.035 * np.sin(38 * t + s) * np.exp(-t * 7) + 0.022 * np.sin(55 * t) * np.exp(-((t - 0.48) / 0.09) ** 2)
+            X.tubo(P, ra, mj, 40, "pierna").parent = self.r
+            X.tubo(np.stack([P[0] + A(0, 0, 0.02), P[0] + A(0, 0, 0.30)]), ra[0] + 0.035, mj, 40, "dobladillo").parent = self.r
+        c = A(-0.05, 0, 0)
+        P, q = e.esfera(60, 40)
+        e.malla_ob("cadera", P * A(1.28, 1.95, 1.25) + c + A(0, 0, 8.7), q, mj, padre=self.r)
+        k = np.linspace(0, 1, 40)
+        a = np.linspace(0, 2 * np.pi, 72, endpoint=False)
+        z_ = 8.35 + 6.8 * k
+        F_ = 1 + 0.028 * np.sin(6 * a)[None] * (1 - k)[:, None] + 0.018 * np.sin(11 * a + 1)[None] * (1 - k)[:, None] + 0.018 * np.sin(5.2 * z_[:, None] + 2.2 * np.sin(2 * a)[None]) * np.exp(-((k - 0.22) / 0.16) ** 2)[:, None]
+        W_ = np.interp(k, [0, 0.03, 0.30, 0.65, 1], [2.30, 2.36, 2.12, 2.30, 2.55])[:, None]
+        V = np.stack([W_ * 0.68 * np.cos(a)[None] * F_, W_ * np.sin(a)[None] * F_, np.repeat(z_[:, None], 72, 1)], -1).reshape(-1, 3)
+        i = np.arange(40 * 72).reshape(40, 72)
+        e.malla_ob("remera", V + c, np.stack([i[:-1], np.roll(i, -1, 1)[:-1], np.roll(i, -1, 1)[1:], i[1:]], -1).reshape(-1, 4), X._tela("remera", remera), padre=self.r)
+        self.poner(pos, giro)
+
+    def poner(self, pos, giro=0.0):
+        self.r.location = pos
+        self.r.rotation_euler = (0, 0, np.radians(giro))
+
+
+def camara_filmacion(c, hacia, t=1.0, padre=None):
+    """Cámara de filmar genérica, sin marca: cuerpo, lente, visera y lucecita roja. Apunta de `c` a `hacia`."""
+    from mathutils import Vector
+    import cosas3d as K
+    r = K.vacio("filmadora", c)
+    r.rotation_euler = (Vector(hacia) - Vector(c)).to_track_quat("X", "Z").to_euler()
+    ne, gr = e.mat("cam_n", (0.016, 0.018, 0.022), 0.38, Coat_Weight=0.3), e.mat("cam_g", (0.10, 0.11, 0.13), 0.45)
+    for o in (X.caja((0, 0, 0), (2.3 * t, 1.15 * t, 1.3 * t), ne, 0.12 * t), X.caja((-0.2 * t, 0, 0.92 * t), (1.3 * t, 0.36 * t, 0.26 * t), gr, 0.08 * t), X.caja((0.5 * t, 0.66 * t, 0.1 * t), (1.1 * t, 0.16 * t, 0.8 * t), gr, 0.05 * t)):
+        o.parent = r
+    for x0, x1, ra, m in ((1.1, 1.75, 0.50, gr), (1.7, 2.15, 0.58, ne)):
+        X.tubo([(x0 * t, 0, 0), (x1 * t, 0, 0)], ra * t, m, 40, "lente").parent = r
+    X.bola((2.02 * t, 0, 0), (0.10 * t, 0.46 * t, 0.46 * t), e.mat("vidrio_c", (0.03, 0.05, 0.10), 0.04, Coat_Weight=1.0), 32).parent = r
+    X.bola((1.17 * t, -0.42 * t, 0.46 * t), 0.075 * t, e.mat_luz("rec", (1.0, 0.05, 0.03), 9.0), 12).parent = r
+    return r
+
+
+def recinto_prueba(ancho=15.0, fondo=20.0, alto=10.5, hueco=(9.6, 9.4)):
+    """Recinto de ensayo de conducta: tres paredes bajas de madera clara, sin techo, con una abertura al frente (+y) donde aparece lo que el perro mira.
+    El perro va en el origen mirando a +y; la abertura está en y = 10. Devuelve esa y."""
+    estudio("crema")
+    ma, ca = mat_madera("terciado", (0.62, 0.44, 0.26), (0.74, 0.55, 0.34), (30.0, 9.0), 0.6), e.mat("canto_r", (0.86, 0.80, 0.70), 0.55)
+    mv = mat_madera("terciado_v", (0.62, 0.44, 0.26), (0.74, 0.55, 0.34), (30.0, 9.0), 0.6, eje=1)
+    yf, x = 10.0, ancho / 2
+    X.plano((0, 0, 0.012), (ancho + 7, 0, 0), (0, fondo * 2.2, 0), X.mat_ruido("goma", (0.38, 0.41, 0.42), (0.44, 0.47, 0.48), 5, 0.9, 0.12), "goma")
+    for s in (-1, 1):
+        X.caja((s * (x + 0.25), yf - fondo / 2, alto / 2), (0.5, fondo, alto), mv, 0.05)
+        X.caja((s * (x + 0.25), yf - fondo / 2, alto + 0.12), (0.8, fondo + 0.3, 0.3), ca, 0.06)
+        w = x - hueco[0] / 2
+        X.caja((s * (hueco[0] / 2 + w / 2), yf, alto / 2), (w, 0.5, alto), ma, 0.05)
+        X.caja((s * (hueco[0] / 2 + 0.1), yf - 0.1, hueco[1] / 2), (0.45, 0.8, hueco[1]), ca, 0.06)
+        X.caja((s * (hueco[0] / 2 + w / 2), yf, alto + 0.12), (w + 0.3, 0.8, 0.3), ca, 0.06)
+    return yf
+
+
+class Pantalla:
+    """Pantalla grande sin marca con la silueta OPACA de un perro visto de atrás (como los videos de los estudios). `D` es ese perro: se anima como cualquiera.
+    Está en y = `y`, mira hacia −y. La silueta va en un cajón luminoso detrás del marco."""
+
+    def __init__(self, c=(0, 9, 0), ancho=9.0, alto=10.5, base=1.6, ficha=None, dens=0.12, fondo=(0.16, 0.50, 0.78), sombra=(0.006, 0.022, 0.050), fuerza=1.5):
+        import caninos as C
+        x, y, z0 = c[0], c[1], c[2] + base
+        ne = e.mat("marco_p", (0.018, 0.022, 0.028), 0.32, Coat_Weight=0.4)
+        for s in (-1, 1):
+            X.caja((x + s * (ancho / 2 + 0.2), y + 0.9, z0 + alto / 2), (0.4, 2.6, alto + 0.8), ne, 0.06)
+            X.caja((x + s * ancho * 0.3, y + 0.8, c[2] + base / 2 - 0.1), (0.5, 2.6, base), ne, 0.06)
+        for z in (z0 - 0.2, z0 + alto + 0.2):
+            X.caja((x, y + 0.9, z), (ancho + 0.8, 2.6, 0.4), ne, 0.06)
+        X.plano((x, y + 9.9, z0 + alto / 2), (ancho + 14, 0, 0), (0, 0, alto + 14), e.mat_luz("luz_p", fondo, fuerza), "fondo_p")
+        for s in (-1, 1):
+            X.caja((x + s * (ancho / 2 + 6.2), y + 2.2, z0 + alto / 2), (12.0, 0.1, alto + 24), ne)
+        X.caja((x, y + 2.2, z0 + alto + 6.4), (ancho + 8, 0.1, 12.0), ne)
+        X.caja((x, y + 2.2, z0 - 1.0), (ancho + 8, 0.1, 1.6), ne)
+        antes = set(bpy.data.objects)
+        self.D = C.Perro(ficha or C.MESTIZO, dens=dens)
+        so = e.mat_luz("silueta", sombra, 1.0)
+        for o in set(bpy.data.objects) - antes:
+            for s in o.material_slots:
+                s.material = so
+        self.pos = (x, y + 5.0, z0 + 0.15)
+        X.plano((x, y + 5.6, z0 + 0.13), (ancho + 6, 0, 0), (0, 8.5, 0), e.mat_luz("suelo_pl", tuple(0.62 * x for x in fondo), fuerza), "suelo_p")
 
 
 # ---------- escenarios ----------

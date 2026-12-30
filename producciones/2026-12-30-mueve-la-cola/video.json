@@ -1,0 +1,94 @@
+{
+  "id": "2026-12-30-mueve-la-cola",
+  "formato": "short",
+  "mostrarSubtitulos": true,
+  "mostrarGuias": false,
+  "acabado": true,
+  "subtitulosBanda": true,
+  "marcaDeAgua": true,
+  "colorSubtitulo": "#F5A524",
+  "escenas": [
+    {
+      "id": "gancho",
+      "tipo": "animada",
+      "componente": "cola/gancho",
+      "narracion": "Ese perro mueve la cola, pero no quiere que lo toques."
+    },
+    {
+      "id": "tension",
+      "tipo": "animada",
+      "componente": "cola/tension",
+      "narracion": "Mirala bien: alta, dura, vibra cortito. Eso es tensión."
+    },
+    {
+      "id": "amistosa",
+      "tipo": "animada",
+      "componente": "cola/amistosa",
+      "narracion": "La cola amistosa es otra cosa: suelta, a media altura, barre de lado a lado y mueve todo el cuerpo."
+    },
+    {
+      "id": "lado",
+      "tipo": "animada",
+      "componente": "cola/lado",
+      "narracion": "Pero hay una pista que casi nadie mira: para qué lado va."
+    },
+    {
+      "id": "experimento",
+      "tipo": "animada",
+      "componente": "cola/experimento",
+      "narracion": "En Italia filmaron a treinta perros. Cuando veían a su humano, la cola se cargaba hacia la derecha. Ante un perro desconocido y dominante, hacia la izquierda."
+    },
+    {
+      "id": "cerebro",
+      "tipo": "animada",
+      "componente": "cola/cerebro",
+      "narracion": "¿Por qué? Porque cada mitad del cerebro maneja el lado contrario del cuerpo."
+    },
+    {
+      "id": "notan",
+      "tipo": "animada",
+      "componente": "cola/notan",
+      "narracion": "Y ahora viene lo más raro: otros perros lo notan. Al ver videos de colas cargadas a la izquierda, se pusieron más ansiosos y el corazón se les aceleró."
+    },
+    {
+      "id": "error",
+      "tipo": "animada",
+      "componente": "cola/error",
+      "narracion": "Ojo, el error es mirar solo la cola. Hay razas que la llevan enroscada o casi no tienen."
+    },
+    {
+      "id": "leer",
+      "tipo": "animada",
+      "componente": "cola/leer",
+      "narracion": "Leé al perro entero: orejas, boca y cuerpo. Si se pone duro, no acerques la mano y dale espacio."
+    },
+    {
+      "id": "cierre",
+      "tipo": "animada",
+      "componente": "cola/cierre",
+      "narracion": "Hoy, cuando llegues a tu casa, miralo desde atrás. ¿La mueve más a la derecha o a la izquierda? Contanos abajo y seguinos en Perropedia."
+    }
+  ],
+  "musica": {
+    "archivo": "cuerdas-pulsadas",
+    "volumen": 0.05,
+    "porEscena": {
+      "gancho": 0.7,
+      "cierre": 1.25
+    },
+    "silencios": [
+      {
+        "palabra": "viene",
+        "duracionSeg": 0.5
+      }
+    ],
+    "entradaSeg": 0.4,
+    "salidaSeg": 2
+  },
+  "pausas": [
+    {
+      "enSeg": 64.17,
+      "duracionSeg": 2.4
+    }
+  ]
+}

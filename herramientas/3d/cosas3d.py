@@ -104,7 +104,7 @@ def _sdf_mano(p):
 class Mano:
     """Mano con manga: dedos hacia +x, palma hacia −z. `poner(pos, giro, cabeceo, rolido)`: `pos` = debajo de los dedos (donde toca)."""
 
-    def __init__(self, piel=(0.72, 0.42, 0.29), manga=(0.10, 0.38, 0.40), pano=None, escala=1.12):
+    def __init__(self, piel=(0.72, 0.42, 0.29), manga=(0.10, 0.38, 0.40), pano=None, escala=1.12, largo=2.6):
         self.r = vacio("mano")
         self.e = escala
         v, c, n = g.malla(_sdf_mano, (-3.7, -1.0, -0.6), (1.2, 0.8, 0.9), 0.030)
@@ -115,8 +115,8 @@ class Mano:
             P, q = e.esfera(16, 10)
             e.malla_ob("una", (P * A(0.075, 0.052, 0.022)) @ g.rot_y(26).T + A(0.30 + 0.585 * k, y * 1.08, -0.045), q, mu, padre=self.r)
         mm = X._tela("manga", manga)
-        t = np.linspace(0, 1, 30)
-        o = X.tubo(np.stack([-1.15 - 2.6 * t, 0.02 + 0.03 * t, 0.08 + 0.22 * t], 1), 0.35 + 0.10 * t + 0.018 * np.sin(t * 40), mm, 28, "manga")
+        t = np.linspace(0, 1, 30)  # `largo` de la manga: subirlo si el hombro queda en cuadro
+        o = X.tubo(np.stack([-1.15 - largo * t, 0.02 + 0.03 * t * largo / 2.6, 0.08 + 0.22 * t * largo / 2.6], 1), 0.35 + 0.10 * np.minimum(1, t * largo / 2.6) + 0.018 * np.sin(t * 40), mm, 28, "manga")
         o.parent = self.r
         o = X.tubo(np.stack([-1.13 + 0 * t[:2], 0 * t[:2] + 0.02, 0.08 + 0 * t[:2]], 1) + np.array([[0, 0, 0], [-0.16, 0, 0.013]]), 0.385, mm, 28, "manga")
         o.parent = self.r

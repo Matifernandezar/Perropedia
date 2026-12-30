@@ -33,3 +33,4 @@ export * from "./tresd";
 export * from "./montaje";
 export * from "./rotulos";
 export * from "./redes";
+export * from "./lenguaje";

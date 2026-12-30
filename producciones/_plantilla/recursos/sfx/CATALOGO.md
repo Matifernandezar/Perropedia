@@ -35,6 +35,7 @@ Generado por `scripts/sfx-elevenlabs.mjs`. Para sumar uno: agregarlo a `scripts/
 | `clics-nerviosos` | Clics agudos que se aceleran (roce que se acumula, sobrecarga sensorial, nervios) | 2.6 s | Sintético (`generar-sfx.py`) | — |
 | `cristal` | Destello cristalino agudo («tiiin» de vidrio): revelar un detalle, algo que brilla | 1.4 s | Sintético (`generar-sfx.py`) | — |
 | `croquetas` | Croquetas secas cayendo en un plato de cerámica | 3.0 s | ElevenLabs (efectos) | Dry cat kibble being poured into a ceramic bowl, close up, no music |
+| `cuerdas-pulsadas` | Música de fondo: pizzicato liviano y curioso, bucle de 16 s sin costura (opción `musica` de `video.json`) | 16.0 s | Sintético (`generar-sfx.py`) | — |
 | `descenso` | Glissando suave hacia abajo (algo que baja: estrés, tensión) | 1.6 s | Sintético (`generar-sfx.py`) | — |
 | `desenchufar` | efecto general | 0.5 s | sintético / anterior | — |
 | `destapar` | efecto general | 0.9 s | sintético / anterior | — |

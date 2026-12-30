@@ -103,3 +103,87 @@ def exhibidor(fichas, t=2.1, giro=0.0, **k):
         m.rotation_euler.z = np.radians(giro)
         ms.append(m)
     return ms
+
+
+# ---------- cerebro que mueve la cola ----------
+class MaquetaCerebro:
+    """Dos mitades de cerebro de resina mate, vistas desde ATRÁS (la izquierda del perro a la izquierda de la pantalla), unidas por cordones que se cruzan a
+    una palanca con una cola. `tirar(k)`: k = 1, la mitad izquierda (ámbar) tira y la cola va a la derecha; k = −1, la derecha (azul acero) y va a la izquierda.
+    Es un esquema del control cruzado, no una anatomía. `pos` = apoyo; mide ≈ 8,6·t de alto."""
+
+    def __init__(self, pos=(0, 0, 0), t=1.0, izq=P.AMBAR, der=(0.055, 0.19, 0.36), cola=(0.52, 0.255, 0.080)):
+        import cosas3d as K
+        self.r = K.vacio("maqueta_cerebro", pos)
+        self.r.scale = (t, t, t)
+        br, cr = e.mat("bronce_mc", (0.72, 0.48, 0.20), 0.28, Metallic=1.0), e.mat("resina_c", YESO, 0.55)
+        zc = 6.9  # centro del cerebro
+        self.mitad = {}
+        for n, s, col in (("I", -1, izq), ("D", 1, der)):
+            def f(q, s=s):
+                w = q * A(s, 1, 1)
+                d = smin(elip(w, (0.72, 0.10, 0.05), (0.74, 1.42, 0.92)), elip(w, (0.86, -0.30, -0.30), (0.66, 0.80, 0.62)), 0.25)
+                m = g.ruido3(w + 3, 3.3)
+                d = d - 0.075 + 0.15 * np.exp(-((m / 0.20) ** 2)) + 0.07 * np.exp(-((g.ruido3(w + 9, 4.6) / 0.16) ** 2))  # surcos
+                return smax(d, 0.055 - w[..., 0], 0.06)
+            v, c, _ = g.malla(f, (-1.75, -1.6, -1.15), (1.75, 1.75, 1.15), 0.034)
+            h = K.vacio(f"mitad{n}", (0, 0, zc), self.r)
+            e.malla_ob(f"hemisferio{n}", v, c, e.mat(f"resina{n}", col, 0.46, Coat_Weight=0.15, Coat_Roughness=0.4), padre=h)
+            self.mitad[n] = h
+
+        def cere(q):
+            return elip(q, (0, -1.22, -0.62), (0.74, 0.46, 0.44)) + 0.022 * np.sin(q[..., 2] * 34 + 2.0 * q[..., 1])
+        v, c, _ = g.malla(cere, (-0.9, -1.8, -1.2), (0.9, -0.6, 0.0), 0.030)
+        e.malla_ob("cerebelo", v + A(0, 0, zc), c, cr, padre=self.r)
+        X.tubo([(0, -0.55, zc - 0.7), (0, -0.62, zc - 1.15), (0, -0.55, zc - 1.7)], [0.34, 0.27, 0.20], cr, 32, "tronco").parent = self.r
+        X.tubo([(0, 0.35, 0), (0, 0.35, zc - 0.55)], 0.13, br, 24, "columna").parent = self.r
+        X.tubo([(0, 0.35, 3.15), (0, -1.55, 3.15)], 0.10, br, 20, "eje").parent = self.r
+        a = np.linspace(0, 2 * np.pi, 40)
+        self.zx, self.zb = zc - 1.95, 3.15
+        X.tubo(np.stack([0.24 * np.cos(a), 0 * a - 1.62, self.zx + 0.24 * np.sin(a)], 1), 0.045, br, 12, "aro").parent = self.r
+        X.tubo([(0, 0.35, self.zx + 0.24), (0, -1.62, self.zx + 0.24)], 0.05, br, 12, "brazo").parent = self.r
+        # palanca y cola
+        self.pal = K.vacio("palanca", (0, -1.62, self.zb), self.r)
+        X.tubo([(-1.62, 0, 0), (1.62, 0, 0)], 0.115, br, 24, "barra").parent = self.pal
+        for s in (-1, 1):
+            X.bola((s * 1.62, 0, 0), 0.20, br).parent = self.pal
+        X.bola((0, -0.06, 0), 0.27, br).parent = self.pal
+        u = np.linspace(0, 1, 60)
+        C_ = np.stack([0 * u, -0.10 - 0.95 * u ** 1.9, -0.05 - 2.95 * u + 0.62 * u ** 3], 1)
+        ra = np.interp(u, [0, 0.12, 0.35, 0.60, 0.82, 0.95, 1], [0.24, 0.25, 0.34, 0.40, 0.31, 0.14, 0.05])
+
+        def cola_sdf(q):
+            d = np.full(q.shape[:-1], 9.0)
+            for i in range(0, 59, 3):
+                d = np.minimum(d, caps(q, C_[i], C_[min(59, i + 3)], ra[i], ra[min(59, i + 3)]))
+            n = np.arctan2(q[..., 0], q[..., 1])
+            return d + (0.045 * np.sin(8 * n + 3.4 * q[..., 2]) + 0.025 * np.sin(13 * n - 5.0 * q[..., 2])) * suave(-q[..., 2], 0.15, 0.9)  # mechones tallados
+        v, c, _ = g.malla(cola_sdf, (-0.8, -1.6, -3.0), (0.8, 0.5, 0.4), 0.034)
+        e.malla_ob("cola_maqueta", v, c, e.mat("resina_cola", cola, 0.55), padre=self.pal)
+        # cordones de tela: mitad → aro → palanca del otro lado
+        P_, q = e.torno([(1, 0), (1, 1)], 20)
+        self.cor = {}
+        for n, col in (("I", izq), ("D", der)):
+            m = X._tela(f"cordon{n}", tuple(min(1, x * 1.05 + 0.02) for x in col))
+            self.cor[n] = [e.malla_ob(f"cordon{n}{k}", P_, q, m, padre=self.r) for k in range(2)]
+        self.zc = zc
+        self.tirar(0)
+
+    @staticmethod
+    def _vara(ob, a, b, r):
+        from mathutils import Matrix, Vector
+        a, b = Vector(a), Vector(b)
+        d = b - a
+        ob.matrix_local = Matrix.Translation(a) @ d.to_track_quat("Z", "Y").to_matrix().to_4x4() @ Matrix.Diagonal((r, r, d.length, 1))
+
+    def tirar(self, k):
+        th = np.radians(27 * k)
+        self.pal.rotation_euler = (0, -th, 0)  # + = la punta de la cola hacia +x (la derecha del perro)
+        for n, s in (("I", -1), ("D", 1)):
+            f = max(0.0, -s * k)  # cuánto tira esta mitad
+            self.mitad[n].location = (s * 0.02, 0, self.zc + 0.16 * f)
+            self.mitad[n].scale = [1 + 0.035 * f] * 3
+            a = A(s * 1.02, -1.18, self.zc - 0.52 + 0.16 * f)
+            m = A(s * -0.02, -1.62 - 0.05 * s, self.zx + 0.02 * s)
+            b = A(-s * 1.62 * np.cos(th), -1.62 - 0.05 * s, self.zb - s * 1.62 * np.sin(th) + 0.12)
+            self._vara(self.cor[n][0], a, m, 0.066)
+            self._vara(self.cor[n][1], m, b, 0.066)

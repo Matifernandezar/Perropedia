@@ -662,7 +662,34 @@ def acorde_sereno():
     return x * np.clip((3.0 - t) / 0.9, 0, 1)
 
 
-EFECTOS = {"destapar": destapar, "olfatear": olfatear, "burbujeo": burbujeo, "ronroneo": ronroneo, "maullido": maullido, "bufido": bufido, "trino": trino, "cascabel": cascabel, "suspenso": suspenso, "taza-rota": taza_rota, "logro": logro, "elegante": elegante, "descenso": descenso, "calidez": calidez, "silbido-western": silbido_western, "viento": viento, "acorde-heroe": acorde_heroe, "radar": radar, "misterio": misterio, "grillo": grillo, "ultrasonido": ultrasonido, "cinta": cinta, "campo-fuerza": campo_fuerza, "subgrave": subgrave, "soldadura": soldadura, "zumbido-grave": zumbido_grave, "tension": tension, "lluvia-fuerte": lluvia_fuerte, "trueno": trueno, "chapoteo": chapoteo, "pasos-charco": pasos_charco, "piano-grave": piano_grave, "ladrido": ladrido, "arranque": arranque, "tambor": tambor, "olas": olas, "fuego": fuego, "mazo": mazo, "bocina-vapor": bocina_vapor, "percusion-egipcia": percusion_egipcia, "asombro": asombro, "caja-musica": caja_musica, "pad-calmo": pad_calmo, "lija": lija, "escaner": escaner, "cristal": cristal, "gota-blip": gota_blip, "brisa": brisa, "cepillo": cepillo, "piano-calido": piano_calido, "hoja-papel": hoja_papel, "pasos-pasto": pasos_pasto, "carga-energia": carga_energia, "resorte": resorte, "tictac-digital": tictac_digital, "notas-calmas": notas_calmas, "hielo-cruje": hielo_cruje, "alarma-suave": alarma_suave, "jadeo": jadeo, "arpegio-electrico": arpegio_electrico, "clics-nerviosos": clics_nerviosos, "acorde-sereno": acorde_sereno}
+def cuerdas_pulsadas():
+    # música de fondo en bucle sin costura (16 s, 120 por minuto): pizzicato liviano y curioso, con bajo suave y un toque de madera
+    n = SR * 16; x = np.zeros(n)
+    def nota(t0, midi, fuerza, brillo=0.5, dura=1.4):
+        f = 440 * 2 ** ((midi - 69) / 12); N = int(SR * dura); per = SR / f; L = int(per)
+        r = np.random.default_rng(int(midi * 7 + t0 * 100)); b = r.uniform(-1, 1, L)
+        b = np.convolve(np.r_[b, b, b], np.ones(3) / 3, "same")[L:2 * L] * brillo + np.sin(2 * np.pi * np.arange(L) / L) * (1 - brillo)
+        y = np.zeros(N); y[:L] = b
+        for i in range(L, N, L):  # cuerda de Karplus-Strong por bloques
+            a = y[i - L:i]; q = 0.5 * (a + np.r_[a[-1], a[:-1]]) * 0.986; y[i:i + L] = q[:min(L, N - i)]
+        y *= np.clip(np.arange(N) / (0.002 * SR), 0, 1) * np.exp(-np.arange(N) / SR * 3.4)
+        i0 = int(t0 * SR); idx = (i0 + np.arange(N)) % n; np.add.at(x, idx, y * fuerza)
+    acordes = [(48, [60, 64, 67, 72]), (45, [60, 64, 69, 72]), (41, [60, 65, 69, 72]), (43, [59, 62, 67, 74])]
+    dibujo = [(0, 0), (1, 2), (1.5, 1), (2.5, 3), (3, 2), (4, 1), (5, 3), (5.5, 2), (6.5, 1), (7, 0)]
+    for c in range(4):
+        bajo, ac = acordes[c]; t0 = 4.0 * c
+        for q in (0, 2, 4, 6):
+            nota(t0 + q * 0.5, bajo + (7 if q in (2, 6) else 0), 0.62, 0.15, 1.1)
+        for q, i in dibujo:
+            nota(t0 + q * 0.5, ac[i] + (12 if q in (2.5, 5) else 0), 0.40 if q % 1 else 0.48, 0.55)
+        for q in range(1, 8, 2):  # golpecito de madera en los contratiempos
+            m = int(SR * 0.05); i0 = int((t0 + q * 0.5) * SR); tt = np.arange(m) / SR
+            np.add.at(x, (i0 + np.arange(m)) % n, 0.10 * np.sin(2 * np.pi * 820 * tt) * np.exp(-tt * 95))
+    X = np.fft.rfft(x); fr = np.fft.rfftfreq(n, 1 / SR)
+    return np.fft.irfft(X / (1 + (fr / 4200) ** 2), n)
+
+
+EFECTOS = {"destapar": destapar, "olfatear": olfatear, "burbujeo": burbujeo, "ronroneo": ronroneo, "maullido": maullido, "bufido": bufido, "trino": trino, "cascabel": cascabel, "suspenso": suspenso, "taza-rota": taza_rota, "logro": logro, "elegante": elegante, "descenso": descenso, "calidez": calidez, "silbido-western": silbido_western, "viento": viento, "acorde-heroe": acorde_heroe, "radar": radar, "misterio": misterio, "grillo": grillo, "ultrasonido": ultrasonido, "cinta": cinta, "campo-fuerza": campo_fuerza, "subgrave": subgrave, "soldadura": soldadura, "zumbido-grave": zumbido_grave, "tension": tension, "lluvia-fuerte": lluvia_fuerte, "trueno": trueno, "chapoteo": chapoteo, "pasos-charco": pasos_charco, "piano-grave": piano_grave, "ladrido": ladrido, "arranque": arranque, "tambor": tambor, "olas": olas, "fuego": fuego, "mazo": mazo, "bocina-vapor": bocina_vapor, "percusion-egipcia": percusion_egipcia, "asombro": asombro, "caja-musica": caja_musica, "pad-calmo": pad_calmo, "lija": lija, "escaner": escaner, "cristal": cristal, "gota-blip": gota_blip, "brisa": brisa, "cepillo": cepillo, "piano-calido": piano_calido, "hoja-papel": hoja_papel, "pasos-pasto": pasos_pasto, "carga-energia": carga_energia, "resorte": resorte, "tictac-digital": tictac_digital, "notas-calmas": notas_calmas, "hielo-cruje": hielo_cruje, "alarma-suave": alarma_suave, "jadeo": jadeo, "arpegio-electrico": arpegio_electrico, "clics-nerviosos": clics_nerviosos, "acorde-sereno": acorde_sereno, "cuerdas-pulsadas": cuerdas_pulsadas}
 
 if __name__ == "__main__":
     carpeta = sys.argv[1]

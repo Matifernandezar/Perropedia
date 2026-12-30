@@ -5,12 +5,23 @@ import { AbsoluteFill } from "remotion";
 import type { EscenaAnimada } from "../video/tipos";
 import canal from "../../config/canal.json";
 import { PlacaFinal } from "./kit/redes";
+import * as cola from "./cola/escenas";
 
 // Placa de marca sola: para probarla o como cierre rápido de un borrador.
 const PlacaMarca: React.FC<{ escena: EscenaAnimada }> = () => <PlacaFinal titulo="¿*A* o *B*?" bajada="Comentá abajo" aviso={canal.aviso} fondo={1} />;
 
 const REGISTRO: Record<string, React.FC<{ escena: EscenaAnimada }>> = {
   "marca/placa": PlacaMarca,
+  "cola/gancho": cola.Gancho,
+  "cola/tension": cola.Tension,
+  "cola/amistosa": cola.Amistosa,
+  "cola/lado": cola.Lado,
+  "cola/experimento": cola.Experimento,
+  "cola/cerebro": cola.Cerebro,
+  "cola/notan": cola.Notan,
+  "cola/error": cola.ErrorCola,
+  "cola/leer": cola.Leer,
+  "cola/cierre": cola.Cierre,
 };
 
 export const EscenaEspecial: React.FC<{ escena: EscenaAnimada }> = ({ escena }) => {
