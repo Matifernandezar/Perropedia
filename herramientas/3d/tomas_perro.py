@@ -38,7 +38,7 @@ class TomaPerro(Toma):
 
 # ---------- parque ----------
 class ParqueTrota(TomaPerro):
-    """Trota por la plaza con la cola en alto; la cámara va al lado. Bucle: dos ciclos exactos."""
+    """Trota por la plaza con la cola en alto; la cámara va al lado. Dos ciclos de trote (el fondo avanza)."""
     seg = 2 * 2 * 0.52
 
     def armar(self):
@@ -297,7 +297,7 @@ class Estudio(TomaPerro):
 
 class ColaAmistosa(Estudio):
     """Cola suelta a media altura, en arcos amplios."""
-    tono, giro_, seg = "ambar", 128.0, 2 / 1.9 * 3
+    tono, giro_, seg = "ambar", 128.0, 2 / 1.9 * 2
     centro = 1.0
 
     def gesto(self, S, t):

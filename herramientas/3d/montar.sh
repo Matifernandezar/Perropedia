@@ -12,7 +12,11 @@ P=$((10#${LISTA[0]})); U=$((10#${LISTA[$((N-1))]}))
 FINAL="scale=1080:1920:flags=lanczos,unsharp=5:5:0.45:3:3:0"
 CODEC="-c:v libx264 -preset slow -crf ${CRF:-18} -g 12 -bf 0 -pix_fmt yuv420p -movflags +faststart -an"
 if [ "$K" = 1 ]; then
-  [ $((U-P+1)) = "$N" ] || { echo "$3: faltan cuadros"; exit 1; }
+  # todos los cuadros, o --paso 2 parejo (la mitad se calcula por movimiento); con huecos sueltos no monta
+  PAR=$((U-P+1)); PAR2=$(( (U-P+1)/2 + 1 ))
+  [ "$PAR" = "$N" ] || [ "$PAR2" = "$N" ] || { echo "$3: faltan cuadros"; exit 1; }
+fi
+if [ "$K" = 1 ] && [ $((U-P+1)) = "$N" ]; then
   ffmpeg -y -loglevel error -framerate 30 -start_number $P -i "$D/%04d.png" -vf "$FINAL" -r 30 $CODEC "$OUT"
 else
   # tramos de paso parejo; cada uno termina en el cuadro con el que empieza el siguiente
