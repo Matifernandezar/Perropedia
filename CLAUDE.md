@@ -22,9 +22,9 @@ Lema: «Ciencia, conducta y curiosidades del mundo canino». Canal hermano de Ga
 
 ## 3. Pendientes antes del primer video
 1. **Arrobas:** `@perropedia` es provisorio en Instagram y YouTube. Al confirmarlos, corregir `config/canal.json` (`usuario`, `redes`, `"usuarioConfirmado": true`, `redesPendientes` vacío). Hasta entonces `entregar.mjs` se niega a marcar la entrega.
-2. **Voz:** Malena Tango es provisoria. Al confirmarla, `"elegida": true` en `voz`. Hasta entonces `narrar-api.mjs` no genera.
-3. **`PerroEstudio3D`:** no existe todavía. Se construye en `herramientas/3d/caninos.py` con el primer video (especificación en `references/estudio-3d.md` de la skill).
-4. **Sonidos de perro:** los nueve pedidos están escritos en `scripts/datos/sfx-elevenlabs.json`, sin generar (créditos: pedir OK).
+2. **Protagonista:** el mestizo dorado de collar azul acero es provisorio y no tiene nombre. Los elige el usuario; cambiarlo es cambiar una ficha en `caninos.py`.
+
+Ya resuelto: voz Malena Tango confirmada (2026-12-30), nueve sonidos de perro, perro 3D, escenarios y tomas de base.
 
 ## 4. Flujo
 Paso a paso en `references/fabrica.md` de la skill. En corto:
@@ -34,11 +34,19 @@ Paso a paso en `references/fabrica.md` de la skill. En corto:
 Antes de crear algo, buscalo acá. Todo lo reutilizable que hagas (perro, gesto, objeto, escenario, cámara, sonido) se guarda como pieza genérica y se anota en esta sección en el mismo commit.
 
 - **Marca:** `Insignia` y `MarcaDeAgua` (`src/componentes/`), `PlacaFinal` e `IconoRed` (`src/especiales/kit/redes.tsx`); composición `Placa-Final`. Colores en `src/marca/tema.ts` (los nombres `lima`, `coral`… vienen de la fábrica original; no cambiarlos).
-- **3D:** `herramientas/3d/` (ver su `README.md`): `estudio.py` (escena, materiales, luces, cámara con foco), `felinos.py` + `gato3d.py` + `michi3d.py` (**base del esqueleto y el pelo para construir el perro; no usarlos como personaje**), `escenarios3d.py` (living, pasto, objetos), `cosas3d.py` (mano, celular, consultorio, auto, ventilador), `agua3d.py`, `rodaje.py` (corre las tomas; `--blend` guarda la escena editable), `rapidos.py`, `montar.sh`.
+- **3D:** `herramientas/3d/` (ver su `README.md`): `estudio.py` (escena, materiales, luces, cámara con foco), `gato3d.py` (campos de distancia, pelo y ruido que usa el perro), `felinos.py` + `michi3d.py` (heredados del canal hermano; **no usarlos como personaje**), `escenarios3d.py` (piezas sueltas: caja, tubo, torno, pasto, alfombra, almohadón), `cosas3d.py` (mano, celular, consultorio, auto, ventilador), `agua3d.py`, `rodaje.py` (corre las tomas; `--blend` guarda la escena editable), `rapidos.py`, `montar.sh`.
+- **Perro 3D** `herramientas/3d/caninos.py` → `Perro(ficha, dens, pos, giro)`: un solo esqueleto para todos, pelo hebra por hebra, pupila redonda, boca con dientes y lengua, orejas con peso, uñas, collar y chapita.
+  - **Fichas** (`FAMILIA`): `mestizo` (protagonista provisorio), `cachorro`, `grande` (negro y fuego, orejas paradas), `chico` (blanco con manchas), `chato` (hocico corto), `labrador` (chocolate), `mayor` (canas). Otro perro: `ficha(pelaje=…, tamano=…, hocico=…, orejas="erguida|semicaida|caida", cola="sable|enroscada|corta", canas=…)`. Son tipos de perro, no estándares de raza: para hablar de una raza, contrastar con su estándar.
+  - **Poses** (`POSES`): `parado, sentado, echado, descanso, reverencia, encogido, alerta, olfatea, come, da_la_pata, duda` (pata levantada), `panza`; se combinan con `mezclar(a, b, k)` y `con(pose, …)`.
+  - **Marcha:** `pose_marcha(fase, "paso"|"trote")`, sin patinar con `fase = distancia / avance(tipo, tamano)`.
+- **Animaciones del perro** `herramientas/3d/acciones_perro.py` (capas que se suman, en segundos; cada una dice qué significa): `vivir, cola_amistosa, cola_alerta, cola_miedo, jadear, bostezar, lamerse, ojo_de_ballena, grunir, ladear, contento, ladrar, olfatear, beber, masticar, sacudirse, reverencia, panza_arriba, transicion, marcha`.
+- **Escenarios de Perropedia** `herramientas/3d/escenarios_perro.py` (a escala del perro, luminosos, con sus luces): `parque(hora="mediodia"|"tarde")`, `vereda`, `patio` (con cucha), `living_dia(cama=…)`, `consultorio_perro(mesa=…)`, `estudio(tono, con_pedestal)`. **Objetos:** `comedero, bebedero, pelota, soga, mordillo, peluche, cama_perro, cucha, pedestal, banco, arbol, maceta, Correa`. Luces: `tres_puntos`, `sol`, `cielo`.
+- **Maquetas opacas** `herramientas/3d/maquetas_perro.py`: `maqueta_hocico(ficha)` (cabeza cortada por la mitad: vía aérea turquesa, tramo angosto rojo-naranja si el hocico es corto), `exhibidor([ficha, ficha])` (mueble de museo para comparar) y `puntos_hocico` (dónde poner rótulos). Es un esquema de proporciones: lo que se diga de cada parte sale de la fuente del episodio.
+- **Tomas listas** `herramientas/3d/tomas_perro.py` (22): `parque_trota, parque_juego, parque_retrato, vereda_paseo, vereda_olfatea, patio_sacude, patio_bebe, patio_ladra, living_ladea, living_bosteza, living_panza, consultorio_pata, cola_amistosa, cola_alerta, cola_miedo, cara_ballena, cara_grunido, cara_relame, familia, maqueta_hocicos, juguetes, consultorio_mesa`. Con otro perro: `PERRO=labrador python rodaje.py tomas_perro …`. Clips ya renderizados: `producciones/_biblioteca/3d/` (ver su `README.md`): **copiarlos, no volver a renderizar**.
 - **Montaje:** `Montaje3D`, `Clip3D` y `Toma3D` (kit `montaje` y `tresd`): clips 3D enganchados a la voz.
 - **Rótulos:** `ChipLuz`, `CalloutLuz`, `PasosLuz`, `MarcadorGuardado` (kit `rotulos`), `Aparecer`, `Sello`, `Tachado` (kit `efectos`), `VotacionAB`, `VotacionLado` (kit `votacion`), `Contador`, `BarraDato` (kit `graficos`), `TermometroFelino` (kit `calor`; pasarle los rangos del perro), `PortadaShort` (kit `portada`).
 - **Enganche con la voz:** `useMomento("palabra")`, `Sfx`, `SfxBucle`, `conNivelSfx` (`src/especiales/comun.tsx`).
-- **Sonidos:** `producciones/_plantilla/recursos/sfx/CATALOGO.md`.
+- **Sonidos:** `producciones/_plantilla/recursos/sfx/CATALOGO.md`. De perro: `ladrido-cercano, jadeo-perro, gemido-perro, grunido-perro, unas-piso, sacudida-perro, toma-agua-perro, pelota-pica, olfateo-perro` (y `ladrido`, lejano).
 - **No usar del kit:** `luminoso`, `wireframe`, `energia`, `cerebro` (estética de Gatopedia). Quedan porque otras piezas los importan. Varias piezas traen colores de Gatopedia por defecto: pasales siempre `color`.
 
 ## 6. Trampas conocidas
@@ -55,3 +63,4 @@ Una sola hoja de cuadros por revisión (`bash scripts/cuadros.sh`). `npx tsc --n
 
 ## 8. Historial
 - 2026-12-29: repositorio armado a partir de la fábrica de Gatopedia, sin escenas ni sonidos de gatos. Compila, pasó la prueba de render y la cadena completa con un borrador (voz estimada, sincronía, frenos de voz y arrobas, `--blend`). Todavía no hay ningún video producido.
+- 2026-12-30: voz confirmada, nueve sonidos de perro generados, `PerroEstudio3D` construido (`caninos.py`) con 7 perros, 12 poses y 20 animaciones, 6 escenarios con objetos, una maqueta de hocicos y 22 tomas de biblioteca.

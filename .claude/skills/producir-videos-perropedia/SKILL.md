@@ -134,7 +134,7 @@ Entregá el MP4 con la marca incorporada y el proyecto editable (`.blend` + Remo
 
 ### Qué va en cada sección
 
-**Voz (encabezado).** La de `config/canal.json → voz`. Mientras el usuario no elija una propia para Perropedia, escribí «Malena Tango (provisoria, a confirmar)», que es la del canal hermano.
+**Voz (encabezado).** La de `config/canal.json → voz`. Hoy es Malena Tango, confirmada por el usuario.
 
 **3. Diseño sonoro y subtítulos.** Un efecto por acción, no una capa permanente: si todo suena, nada se destaca. Los efectos quedan unos 13 dB o más por debajo de la voz. Subtítulos sincronizados palabra por palabra, de 2 a 4 palabras por golpe, con banda oscura translúcida, a la altura y ≈ 1430. Dejá libres los 400 px de abajo y los 150 px de la derecha, que tapan los botones de las redes.
 

@@ -445,11 +445,11 @@ def canasta(c, r=1.75, alto=0.72, col=((0.36, 0.20, 0.085), (0.52, 0.32, 0.15)),
 
 def living(noche=True, ventana=(-3.2, 5.95, 3.9), ventana_t=(3.4, 4.0), sofa=True, cuadro=True):
     """Living cálido. La pared con la ventana está en y = 6; se mira desde −y. Piso de madera, sillón, alfombra, lámpara de pie."""
-    import toma_agua as T
+    from escenarios_perro import mat_madera
 
     r = np.random.default_rng(3)
     e.mundo((0.10, 0.12, 0.20) if noche else (0.50, 0.55, 0.65), (0.08, 0.05, 0.035), 0.45)
-    plano((0, 0, 0), (40, 0, 0), (0, 30, 0), T.mat_madera(), "piso")
+    plano((0, 0, 0), (40, 0, 0), (0, 30, 0), mat_madera(), "piso")
     pa = mat_ruido("pared_l", (0.105, 0.205, 0.215), (0.125, 0.235, 0.245), 3, 0.85, 0.08)
     vx, vy, vz = ventana
     vw, vh = ventana_t

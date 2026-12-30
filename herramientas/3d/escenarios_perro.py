@@ -7,7 +7,7 @@ import numpy as np, bpy
 import gato3d as g, estudio as e, escenarios3d as X
 from gato3d import A, suave
 
-AMBAR, DORADO, TURQUESA, ACERO = (0.90, 0.38, 0.018), (1.0, 0.65, 0.19), (0.02, 0.46, 0.43), (0.068, 0.212, 0.386)
+AMBAR, DORADO, TURQUESA, ACERO = (0.90, 0.38, 0.018), (1.0, 0.65, 0.19), (0.015, 0.36, 0.34), (0.036, 0.120, 0.235)
 ALERTA, CREMA, TINTA = (0.87, 0.085, 0.026), (0.90, 0.82, 0.70), (0.009, 0.016, 0.027)
 CALIDA, FRIA, NEUTRA = (1.0, 0.84, 0.64), (0.72, 0.86, 1.0), (1.0, 0.96, 0.90)
 
@@ -23,7 +23,7 @@ def tres_puntos(centro=(0, 0, 2.6), t=1.0, k=1.0, principal=CALIDA, relleno=FRIA
     f = k * t * t
     return (e.luz_area(tuple(c + A(-7 * lado, -9, 7.5) * t), centro, 5.5 * t, 2600 * f, principal, visible=False),
             e.luz_area(tuple(c + A(9 * lado, -7, 2.5) * t), centro, 8 * t, 700 * f, relleno, visible=False),
-            e.luz_area(tuple(c + A(5 * lado, 8.5, 7.5) * t), centro, 4.0 * t, 2300 * f, contra, visible=False))
+            e.luz_area(tuple(c + A(5 * lado, 8.5, 7.5) * t), centro, 4.0 * t, 3600 * f, contra, visible=False))
 
 
 def sol(desde=(-9, -7, 12), fuerza=4.2, color=(1.0, 0.90, 0.74), blando=2.2):
@@ -269,7 +269,7 @@ def peluche(c=(0, 0, 0), giro=-30, col=(0.55, 0.33, 0.17), t=1.0, n=26000):
     X.bola(pone(A(0.545, 0, 1.37)[None])[0], A(0.05, 0.08, 0.055) * t, ne, 18)
 
 
-def cama_perro(c=(0, 0, 0), r=3.6, col=(0.10, 0.26, 0.40), adentro=(0.86, 0.78, 0.66), ovalo=0.82, n=60000):
+def cama_perro(c=(0, 0, 0), r=3.6, col=(0.040, 0.125, 0.235), adentro=(0.86, 0.78, 0.66), ovalo=0.82, n=60000):
     """Cama redonda mullida con borde y una entrada más baja adelante (−y). Devuelve la altura del colchón."""
     rn = np.random.default_rng(9)
     nu, nv = 200, 40
@@ -357,7 +357,7 @@ def maceta(c=(0, 0, 0), r=1.0, alto=1.7, col=(0.62, 0.24, 0.11), hojas=150, verd
 _COPAS = {}
 
 
-def arbol(c=(0, 0, 0), h=46, semilla=1, verde=(0.115, 0.27, 0.035), hojas=26000, tronco=(0.16, 0.095, 0.060), copa=0.42):
+def arbol(c=(0, 0, 0), h=46, semilla=1, verde=(0.21, 0.42, 0.060), hojas=26000, tronco=(0.16, 0.095, 0.060), copa=0.42):
     """Árbol de hojas de verdad (tarjetitas translúcidas). Los que comparten `semilla` comparten la malla: un parque entero pesa poco."""
     if semilla not in _COPAS or _COPAS[semilla].users == 0:
         r = np.random.default_rng(semilla)
@@ -374,9 +374,9 @@ def arbol(c=(0, 0, 0), h=46, semilla=1, verde=(0.115, 0.27, 0.035), hojas=26000,
         b = np.cross(n, a)
         t = 0.0130 * r.uniform(0.7, 1.3, (hojas, 1))
         V = np.stack([P - a * t * 1.7, P + b * t, P + a * t * 1.7, P - b * t], 1).reshape(-1, 3)
-        som = np.clip(0.55 + 0.9 * (P[:, 2:] - 0.62) + 0.35 * D[:, 2:], 0.35, 1.3)
+        som = np.clip(0.80 + 0.7 * (P[:, 2:] - 0.62) + 0.25 * D[:, 2:], 0.6, 1.3)
         col = np.repeat(A(*verde) * som * r.uniform(0.65, 1.35, (hojas, 1)) * np.concatenate([r.uniform(0.75, 1.5, (hojas, 1)), np.ones((hojas, 2))], 1), 4, 0)
-        o = e.malla_ob("copa", V, np.arange(hojas * 4).reshape(-1, 4), e.mat_pelo(f"follaje{semilla}", 0.5, 0.38), col, suave=False)
+        o = e.malla_ob("copa", V, np.arange(hojas * 4).reshape(-1, 4), e.mat_pelo(f"follaje{semilla}", 0.5, 0.55), col, suave=False)
         _COPAS[semilla] = o.data
         ob = o
     else:
@@ -431,7 +431,7 @@ class Correa:
 def estudio(tono="crema", con_pedestal=False, k=1.0):
     """Ciclorama curvo de estudio. `tono`: crema, turquesa, acero, ambar o alerta. Devuelve la altura donde se apoya el perro."""
     c = dict(crema=(0.74, 0.62, 0.47), turquesa=(0.045, 0.34, 0.34), acero=(0.075, 0.17, 0.28), ambar=(0.76, 0.36, 0.07), alerta=(0.62, 0.10, 0.045))[tono]
-    e.mundo(tuple(0.35 + 0.5 * x for x in c), tuple(0.25 + 0.4 * x for x in c), 0.42)
+    e.mundo(tuple(0.35 + 0.5 * x for x in c), tuple(0.25 + 0.4 * x for x in c), 0.24)
     a = np.linspace(0, np.pi / 2, 24)
     R, y0 = 12, 16
     per = [(-60, 0)] + [(y0 + R * np.sin(x), R - R * np.cos(x)) for x in a] + [(y0 + R, 70)]
@@ -524,12 +524,12 @@ def patio(pasto_n=60000, con_cucha=True):
     X.plano((0, 27, 0.02), (120, 0, 0), (0, 16, 0), X.mat_ruido("suelo_pasto", (0.075, 0.17, 0.022), (0.15, 0.27, 0.040), 0.35, 0.95, 0.6), "cantero")
     X.caja((0, 19.6, 0.22), (120, 0.9, 0.55), X.mat_ruido("borde_c", (0.62, 0.56, 0.47), (0.74, 0.68, 0.58), 3, 0.85, 0.3), 0.08)
     pa = X.pasto(pasto_n, (-26, 26, 20.2, 34), 0.75, ((0.30, 0.46, 0.055), (0.085, 0.22, 0.025)), 2, None, radio=0.024, matas=0.35)
-    X.caja((0, 36, 11), (140, 2, 22), X.mat_ruido("medianera", (0.70, 0.62, 0.50), (0.82, 0.75, 0.63), 0.5, 0.92, 0.35))
+    X.caja((0, 36, 11), (140, 2, 22), X.mat_ruido("medianera", (0.52, 0.43, 0.31), (0.62, 0.53, 0.40), 0.5, 0.92, 0.35))
     X.caja((0, 35.8, 22.3), (140, 3, 0.8), X.mat_ruido("borde_m", (0.42, 0.17, 0.10), (0.52, 0.24, 0.14), 2, 0.85, 0.3), 0.1)
     # enredadera
     r = np.random.default_rng(4)
-    n = 9000
-    x, z = r.normal(13, 7.5, n), 22 - np.abs(r.normal(0, 7.5, n))
+    n = 22000
+    x, z = r.normal(14, 7.0, n), 22 - np.abs(r.normal(0, 7.5, n))
     ok = z > 0.6
     x, z = x[ok], z[ok]
     n = len(x)
@@ -538,10 +538,10 @@ def patio(pasto_n=60000, con_cucha=True):
     nn /= np.linalg.norm(nn, axis=1, keepdims=True)
     a = np.cross(nn, r.normal(size=(n, 3)))
     a /= np.linalg.norm(a, axis=1, keepdims=True)
-    b, t = np.cross(nn, a), r.uniform(0.30, 0.55, (n, 1))
+    b, t = np.cross(nn, a), r.uniform(0.26, 0.50, (n, 1))
     V = np.stack([P - a * t * 1.2, P + b * t, P + a * t * 1.2, P - b * t], 1).reshape(-1, 3)
     e.malla_ob("enredadera", V, np.arange(4 * n).reshape(-1, 4), e.mat_pelo("enred_m", 0.45, 0.30), np.repeat(A(0.085, 0.25, 0.045) * r.uniform(0.55, 1.5, (n, 1)), 4, 0), suave=False)
-    for k, (mx, my, rr) in enumerate(((-21, 15.5, 1.7), (-17.2, 17.2, 1.2), (21, 16, 1.8))):
+    for k, (mx, my, rr) in enumerate(((-27, 15.5, 1.7), (-23, 17.2, 1.2), (21, 16, 1.8))):
         maceta((mx, my, 0), rr, rr * 1.7, hojas=130, largo=3.4 * rr / 1.4, semilla=k + 3, flor=(None, (0.95, 0.55, 0.06), None)[k])
     if con_cucha:
         cucha((-9.5, 14.5, 0), 14, t=1.35)
@@ -550,8 +550,8 @@ def patio(pasto_n=60000, con_cucha=True):
 
 def living_dia(cama=False, sillon=True):
     """Living de día a escala del perro: ventanal con sol, paredes verde petróleo (el dorado resalta), sillón, alfombra y planta."""
-    e.mundo((0.62, 0.72, 0.85), (0.30, 0.24, 0.18), 0.55)
-    X.plano((0, 0, 0), (110, 0, 0), (0, 60, 0), mat_madera(), "piso")
+    cielo(horizonte=(0.80, 0.88, 0.94), fuerza=0.62, semilla=3.0)
+    X.plano((0, -6, 0), (110, 0, 0), (0, 48, 0), mat_madera(), "piso")
     pa = X.mat_ruido("pared_l", (0.070, 0.225, 0.225), (0.085, 0.260, 0.255), 0.8, 0.88, 0.08)
     bl = e.mat("blanco", (0.80, 0.76, 0.68), 0.5)
     vx, vz, vw, vh, y = -9.5, 13.5, 11.5, 15.0, 17.0
@@ -561,9 +561,10 @@ def living_dia(cama=False, sillon=True):
     X.caja((0, y - 0.1, 0.65), (110, 0.35, 1.3), bl, 0.06)
     for c, t in (((x0 - 0.25, y - 0.15, vz), (0.6, 0.7, vh + 1.1)), ((x1 + 0.25, y - 0.15, vz), (0.6, 0.7, vh + 1.1)), ((vx, y - 0.15, z1 + 0.25), (vw + 1.1, 0.7, 0.6)), ((vx, y - 0.6, z0 - 0.25), (vw + 2.0, 1.7, 0.5)), ((vx, y + 0.1, vz), (0.28, 0.35, vh)), ((vx, y + 0.1, vz + 2), (vw, 0.35, 0.26))):
         X.caja(c, t, bl, 0.05)
-    X.plano((vx, 60, 20), (150, 0, 0), (0, 0, 90), e.mat_luz("afuera", (0.72, 0.86, 1.0), 1.9), "afuera")
-    for k, (ax, az) in enumerate(((-20, 9), (-2, 7), (-12, 5))):
-        X.bola((ax, 50, az), (9, 4, 8), e.mat_luz(f"verde{k}", (0.20, 0.42, 0.12), 1.0), 20)
+    # afuera: jardín de verdad, desenfocado por la cámara
+    X.plano((0, 120, -1), (400, 0, 0), (0, 200, 0), e.mat("jardin", (0.20, 0.36, 0.07), 0.95), "jardin")
+    for ax, ay, ah, s in ((-20, 62, 40, 1), (4, 78, 46, 2), (-44, 88, 50, 1)):
+        arbol((ax, ay, -1), ah, s, hojas=15000)
     te = X._tela("cortina", (0.80, 0.66, 0.46))
     for s in (-1, 1):
         nu, nv = 90, 24
@@ -573,7 +574,7 @@ def living_dia(cama=False, sillon=True):
         i = np.arange(nu * nv).reshape(nu, nv)
         e.malla_ob("cortina", V, np.stack([i[:-1, :-1], i[1:, :-1], i[1:, 1:], i[:-1, 1:]], -1).reshape(-1, 4), te)
     X.tubo([(x0 - 4.5, y - 1.1, z1 + 1.9), (x1 + 4.5, y - 1.1, z1 + 1.9)], 0.16, e.mat("bronce", (0.55, 0.34, 0.14), 0.3, Metallic=1.0))
-    sol((-5.0, 15, 12.5), 4.6, (1.0, 0.84, 0.60), 1.5)
+    sol((-6.0, 15, 13.5), 5.0, (1.0, 0.84, 0.60), 1.5)
     X.alfombra((1.0, 1.0, 0), 9.0, ((0.80, 0.68, 0.50), (0.62, 0.27, 0.06)), 110000)
     if sillon:
         ts = X._tela("sofa", (0.62, 0.33, 0.12))

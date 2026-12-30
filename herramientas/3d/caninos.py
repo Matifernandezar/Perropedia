@@ -43,7 +43,7 @@ def color_cuerpo(P, pel, F):
     if pel.dibujo == "fuego":  # manto oscuro con puntos color fuego
         c = np.repeat(pel.manto[None], len(P), 0)
         c = _mz(c, pel.base, suave(-z + 0.6 * n, -0.95, -0.70) * (x > -9))
-        return _mz(c, pel.base, suave(x + n, 0.98, 1.10) * suave(-z, -2.05, -1.90) * suave(z, 1.5, 1.65) * suave(-y, -0.34, -0.20))
+        return _mz(c, pel.base, 1.15 * suave(x + n, 0.80, 1.0) * np.exp(-(((y - 0.17) / 0.11) ** 2 + ((z - 1.72 + 0.5 * y) / 0.17) ** 2) ** 1.5))
     if pel.dibujo == "manchas":  # blanco con parches
         q = P + A(3.1, 0, 1.7)
         q[:, 1] += 0.35 * P[:, 1]
@@ -98,7 +98,7 @@ NEGRO = Pelaje((0.018, 0.016, 0.018), (0.012, 0.011, 0.012), (0.05, 0.045, 0.045
 # ---------- fichas: todo lo que cambia de un perro a otro ----------
 BASE = dict(
     pelaje=DORADO, tamano=2.0, hocico=1.0, hocico_ancho=1.0, orejas="semicaida", oreja_largo=1.0, cola="sable", cola_largo=1.0, patas=1.0, largo=1.0,
-    grueso=1.0, pelo=1.0, cabeza=0.49, ojo=1.0, canas=0.0, mascara=0.0, belfo=1.0, collar=(0.055, 0.155, 0.275), chapita=(0.80, 0.56, 0.22),
+    grueso=1.0, pelo=1.0, cabeza=0.49, ojo=1.0, canas=0.0, mascara=0.0, belfo=1.0, collar=(0.030, 0.100, 0.200), chapita=(0.80, 0.56, 0.22),
 )
 
 
@@ -112,7 +112,7 @@ GRANDE = ficha(pelaje=NEGRO_FUEGO, tamano=2.7, hocico=1.14, orejas="erguida", pa
 CHICO = ficha(pelaje=BLANCO_MARRON, tamano=1.25, hocico=0.80, patas=0.86, cabeza=0.54, ojo=1.08, cola="corta", pelo=0.70, collar=(0.03, 0.36, 0.36))
 CHATO = ficha(pelaje=BAYO, tamano=1.25, hocico=0.20, hocico_ancho=1.28, orejas="caida", oreja_largo=0.62, cola="enroscada", cola_largo=0.62, patas=0.74, largo=0.88, grueso=1.24, cabeza=0.58, ojo=1.10, mascara=0.95, belfo=1.25, pelo=0.55, collar=(0.03, 0.36, 0.36))
 LABRADOR = ficha(pelaje=CHOCOLATE, tamano=2.3, orejas="caida", hocico_ancho=1.12, grueso=1.12, pelo=0.6, cabeza=0.49, collar=(0.80, 0.56, 0.22))
-MAYOR = ficha(canas=1.0, grueso=1.07, collar=(0.055, 0.155, 0.275))
+MAYOR = ficha(canas=1.0, grueso=1.07, collar=(0.030, 0.100, 0.200))
 FAMILIA = dict(mestizo=MESTIZO, cachorro=CACHORRO, grande=GRANDE, chico=CHICO, chato=CHATO, labrador=LABRADOR, mayor=MAYOR)
 
 # ---------- esqueleto en reposo (parado) ----------
@@ -163,8 +163,8 @@ def ik2(a, c, l1, l2, signo, abre=0.0):
 def curva_cola(base, tipo="sable", largo=1.0, altura=0.25, barrido=0.0, rulo=None, onda=0.0, dir0=A(-1, 0, 0), arriba=A(0, 0, 1), piso=None):
     """`altura` −1 entre las patas … 0 caída relajada … 1 vertical. `barrido` −1 a SU izquierda … 1 a SU derecha. `onda`: curva lateral de la punta."""
     L = {"sable": 1.75, "enroscada": 1.85, "corta": 0.85}[tipo] * largo
-    a0 = np.interp(altura, [-1, -0.4, 0, 0.5, 1], [-112, -82, -50, 8, 46])
-    a1 = np.interp(altura, [-1, -0.4, 0, 0.5, 1], [-62, 20, 50, 74, 78]) if rulo is None else rulo
+    a0 = np.interp(altura, [-1, -0.4, 0, 0.5, 1], [-98, -82, -50, 8, 46])
+    a1 = np.interp(altura, [-1, -0.4, 0, 0.5, 1], [-52, 20, 50, 74, 78]) if rulo is None else rulo
     if tipo == "enroscada":
         a0, a1 = np.interp(altura, [-1, 0, 1], [-80, 40, 62]), np.interp(altura, [-1, 0, 1], [40, 250, 320])
     P, lat = [A(*base)], np.cross(arriba, dir0)
@@ -633,6 +633,7 @@ class Perro:
                 ob.data.vertices.foreach_set("co", Q.astype(np.float32).ravel())
                 ob.data.update()
         self.torsion = torsion
+        self._ajustar_collar(fs)
         self._cab(p["cabeceo"], p["giro"], p["ladeo"])
         self._accesorios()
 
@@ -684,15 +685,39 @@ class Perro:
         U, Vv = np.meshgrid(u, v, indexing="ij")
         sec = lambda t: np.sign(t) * np.abs(t) ** 0.55
         rr = ra + 0.020 * sec(np.cos(Vv))
+        self.aro = (np.cos(u), np.sin(u), 0.020 * sec(np.cos(Vv)), 0.048 * sec(np.sin(Vv)))
         P = np.stack([rr * np.cos(U), rr * np.sin(U), 0.048 * sec(np.sin(Vv))], -1).reshape(-1, 3)
         i = np.arange(72 * 16).reshape(72, 16)
         q = np.stack([i, np.roll(i, -1, 0), np.roll(np.roll(i, -1, 0), -1, 1), np.roll(i, -1, 1)], -1).reshape(-1, 4)
-        e.malla_ob("perro_collar_m", P, q, e.mat("collar_perro", self.F["collar"], 0.55, Sheen_Weight=0.3), None, self.ob_collar)
+        self.ob_aro = e.malla_ob("perro_collar_m", P, q, e.mat("collar_perro", self.F["collar"], 0.55, Sheen_Weight=0.3), None, self.ob_collar)
         m = e.mat("chapita_perro", self.F["chapita"], 0.25, Metallic=1.0)
         P, q = e.torno([(0.0, 0.014), (0.080, 0.014), (0.090, 0.006), (0.090, -0.006), (0.080, -0.014), (0.0, -0.014)], 40)
         lado = -1 if (M0[:3, :3] @ A(0, 1, 0))[2] > 0 else 1  # del lado de abajo del cuello
         self.chapa = e.malla_ob("perro_chapita", P @ rot_x(90).T + A(0, lado * 0.02, 0), q, m, None, self.ob_collar)
+        self.chapa_lado = lado
         self.chapa.location = (0, lado * (ra + 0.045), -0.10)
+
+    def _ajustar_collar(self, fs):
+        """El aro se apoya en el cuello de cada pose: busca la piel en 72 direcciones."""
+        if not self.F["collar"]:
+            return
+        R, t, _ = self.T["cuello"]
+        M0 = self.acc[0][2]
+        E, c = R @ M0[:3, :3], R @ M0[:3, 3] + t
+        cx, sx, gr, al = self.aro
+        rr = np.linspace(0.16, 0.74, 30)
+        D = np.stack([cx, sx, 0 * cx], 1) @ E.T
+        d = fs(c + rr[None, :, None] * D[:, None])
+        fuera = d > 0.012
+        k = np.where(fuera.any(1), fuera.argmax(1), len(rr) - 1)
+        ra = np.clip(rr[k], 0.26, 0.60)
+        w = np.exp(-0.5 * (np.arange(-9, 10) / 4.0) ** 2)
+        ra = np.convolve(np.r_[ra[-9:], ra, ra[:9]], w / w.sum(), "valid") + 0.022
+        P = np.stack([(ra[:, None] + gr) * cx[:, None], (ra[:, None] + gr) * sx[:, None], al], -1)
+        self.ob_aro.data.vertices.foreach_set("co", P.reshape(-1, 3).astype(np.float32).ravel())
+        self.ob_aro.data.update()
+        j = 18 if self.chapa_lado > 0 else 54
+        self.chapa.location = (0, self.chapa_lado * (ra[j] + 0.045), -0.10)
 
     def _unas(self):
         m = e.mat("una_perro", (0.045, 0.034, 0.030), 0.35)
@@ -927,7 +952,7 @@ class Perro:
             yb = np.where(sy >= 0, arr, -aba) + rad(-9 * (1 - a_)) * (1 - np.abs(u) ** 2)
             xb = u * rad(50 + 6 * abs(blanco))
             fuera = u * L  # +1 = punta de afuera
-            yb = yb + rad(-4 - 10 * pena + 8 * dureza) * fuera
+            yb = yb + rad(-9 - 8 * pena + 15 * dureza) * fuera
             if dureza:
                 yb = np.where(sy > 0, yb - rad(15 * dureza) * sy, yb)
             V = []

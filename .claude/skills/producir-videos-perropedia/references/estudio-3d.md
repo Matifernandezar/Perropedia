@@ -33,28 +33,23 @@ Sobre ámbar, dorado y turquesa el texto va en tinta; sobre azul acero, rojo-nar
 
 ## 3. `PerroEstudio3D`
 
-**Todavía no existe:** se construye en el primer video que se produzca, en `herramientas/3d/caninos.py`, y desde ahí se reutiliza siempre. No dibujes perros sueltos por video.
+**Ya existe** en `herramientas/3d/caninos.py` (clase `Perro`). Usalo siempre; no dibujes perros sueltos por video. Lo que haga falta de nuevo (otra raza, otra pose) se suma ahí.
 
-Partí del esqueleto de `Felino` (`felinos.py`): ya resuelve huesos con pesos, marcha sin patinar, respiración, pelo, collar y mirada. Lo que hay que hacer propio, porque si no se ve un gato disfrazado:
+```python
+D = Perro(FAMILIA["mestizo"], dens=0.5)            # o ficha(pelaje=NEGRO, orejas="erguida", tamano=2.4, …)
+S = neutro("sentado", pos=(0, 0, 0), giro=-60)     # estado sobre una pose
+vivir(S, t); cola_amistosa(S, t); jadear(S, t)     # capas de `acciones_perro.py`, en segundos
+S["mirar"] = (5, -17, 6); actuar(D, S)
+```
 
-- **Cabeza:** la forma actual (`sdf_cabeza`) es felina. Hacen falta hocico con caña y *stop*, trufa ancha, belfos y boca que abre larga.
-- **Ojos:** pupila **redonda**. La actual es vertical.
-- **Orejas:** erguidas, semierguidas y caídas con peso (llegan tarde al movimiento).
-- **Cuerpo:** pecho profundo, vientre recogido, patas más largas, uñas siempre visibles.
-- **Cola:** en sable, enroscada, corta, con flecos.
-- **Marcha:** paso y trote en diagonal, con rebote del lomo.
-
-**Controles que tiene que ofrecer:**
-
-| Control | Valores |
+| Para | Usá |
 |---|---|
-| `cola(altura, barrido, amplitud, rigidez, rapidez)` | `altura` −1 entre las patas … 1 vertical; `barrido` −1 a **su** izquierda … 1 a **su** derecha |
-| `orejas(k)` | −1 atrás y pegadas, 0 relajadas, 1 adelante |
-| `boca(abre, lengua, comisura)` | `comisura` −1 corta y tensa … 1 suelta |
-| `ojos(abre, blanco)`, `mirar_a(punto)` | `blanco` = ojo de ballena |
-| `bostezo(k)`, `reverencia(k)`, `sacudida(k)`, `jadeo(k)`, `olfateo(k)` | 0 a 1, para animar entrada y salida |
-| `marcha(fase)`, `parado`, `sentado`, `echado`, `panza_arriba` | poses y ciclos |
-| `edad`, `tamano`, `hocico`, `orejas_tipo`, `cola_tipo`, `pelaje` | ficha del perro |
+| Cola: `altura` −1 entre las patas … 1 vertical; `barrido` −1 a **su** izquierda … 1 a **su** derecha | `cola_amistosa`, `cola_alerta`, `cola_miedo`, o `S["cola"].update(…)` |
+| Orejas: −1 atrás y pegadas, 0 relajadas, 1 adelante | `S["orejas"]`; `S["vuelo"]` = inercia |
+| Boca: `abre`, `lengua`, `comisura` (−1 tensa … 1 suelta) | `jadear`, `bostezar`, `lamerse`, `ladrar`, `grunir`, `beber`, `masticar` |
+| Ojos: `abre`, `contento`, `pena`, `dureza`, `blanco` (ojo de ballena) | `ojo_de_ballena`, `contento`, `S["mirar"]` = punto |
+| Cuerpo | `reverencia`, `sacudirse`, `olfatear`, `ladear`, `panza_arriba`, `transicion`, `marcha` |
+| Otro perro | `FAMILIA`: `mestizo, cachorro, grande, chico, chato, labrador, mayor`; o `ficha(…)` |
 
 **Protagonista por defecto:** un perro mestizo mediano, dorado con pecho crema, orejas semicaídas, cola en sable y collar azul acero liso. Es provisorio: el nombre y el aspecto los elige el usuario. Si el tema es una raza, usá su estándar oficial como referencia.
 
@@ -80,17 +75,20 @@ Ningún gesto suelto alcanza. Mostrá al menos dos partes del cuerpo diciendo lo
 
 ## 5. Biblioteca canina
 
-| Pieza | Detalle | Base disponible |
-|---|---|---|
-| Parque y vereda | De día: pasto, árboles, sendero, bancos, cordón | `escenarios3d.pasto`; el resto, a crear |
-| Living y patio | De día, sillón, alfombra, puerta al patio | `escenarios3d.living(noche=False)`, `alfombra`, `almohadon`; patio, a crear |
-| Consultorio | Minimalista, camilla, azul acero y crema | `cosas3d.consultorio` |
-| Correa, collar, arnés | Lisos, sin logo; la correa cuelga con peso | a crear |
-| Comedero y bebedero | Cerámica o acero, agua que se mueve | `escenarios3d.torno`, `agua3d` |
-| Juguetes | Pelota lisa, soga, mordillo, peluche sin personaje | `escenarios3d.bola`, `tubo` |
-| Cama y manta | Tela con relieve | `escenarios3d.canasta`, `manta` |
-| Mano humana | Entra de costado, deja que el perro huela | `cosas3d.Mano` |
-| Hocico largo y braquicéfalo | Dos cabezas de maqueta, misma escala | a crear (sección 6) |
+| Pieza | Con qué (`herramientas/3d/`) |
+|---|---|
+| Parque, vereda, patio | `escenarios_perro.parque(hora="mediodia"\|"tarde")`, `vereda()`, `patio()` |
+| Living, consultorio | `living_dia(cama=…)`, `consultorio_perro(mesa=…)` |
+| Estudio con pedestal | `estudio("crema"\|"turquesa"\|"acero"\|"ambar"\|"alerta", con_pedestal=True)` |
+| Correa y collar | `Correa().poner(collar, mano)`; el collar viene con el perro (`collar=` en la ficha) |
+| Comida y agua | `comedero(lleno=…)`, `bebedero()` + capas `masticar`, `beber` |
+| Juguetes | `pelota`, `soga`, `mordillo`, `peluche` |
+| Descanso | `cama_perro`, `cucha` |
+| Naturaleza y calle | `arbol`, `maceta`, `banco`, `escenarios3d.pasto` |
+| Mano humana | `cosas3d.Mano`: entra de costado, deja que el perro huela |
+| Hocico largo y chato | `maquetas_perro.exhibidor([FAMILIA["mestizo"], FAMILIA["chato"]])` (sección 6) |
+
+Tomas de ejemplo de cada lugar: `tomas_perro.py`.
 
 Lo que crees se guarda genérico, con parámetros y sin textos del guion, y se anota en el inventario del `CLAUDE.md` de Perropedia.
 
@@ -98,7 +96,7 @@ Lo que crees se guarda genérico, con parámetros y sin textos del guion, y se a
 
 Reemplazan a los rayos X. Son objetos **opacos**, como de museo: resina mate, corte limpio, piezas de color y un pedestal redondo crema con canto azul acero. Giran despacio (15° a 25° por plano) y el perro real aparece antes o después.
 
-- **Hocico largo vs. braquicéfalo:** dos cabezas cortadas por la mitad, a la misma escala. Vía aérea en turquesa, tejido blando en crema, zona estrechada en rojo-naranja. Los dos volúmenes se apoyan en la fuente que se cite.
+- **Hocico largo vs. braquicéfalo** (hecha: `maquetas_perro.py`)**:** dos cabezas cortadas por la mitad, a la misma escala. Vía aérea en turquesa, tejido blando en crema, zona estrechada en rojo-naranja. Los dos volúmenes se apoyan en la fuente que se cite.
 - **Cerebro:** dos mitades de resina, ámbar y azul acero, con un cordón de tela hasta una cola de maqueta.
 - **Oído, nariz, pata:** pieza grande con corte y partes numeradas.
 - **Tamaños y edades:** siluetas macizas de perros en escalera, no una tabla.

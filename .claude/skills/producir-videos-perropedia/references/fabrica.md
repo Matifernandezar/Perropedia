@@ -4,14 +4,13 @@
 
 Este repositorio ya es la fábrica de Perropedia: motor de Remotion, kit, scripts, render en la nube y base de Blender, sin escenas ni sonidos de gatos. El inventario está en el `CLAUDE.md`, sección 5.
 
-**Falta, y bloquea el primer video:**
+**Listo:** voz (Malena Tango), sonidos de perro, perro 3D con sus animaciones, seis escenarios y las tomas de base (inventario en el `CLAUDE.md`).
+
+**Falta, y bloquea la entrega del primer video:**
 
 | Qué | Dónde | Mientras tanto |
 |---|---|---|
 | Confirmar los arrobas de Instagram y YouTube | `config/canal.json`: `usuario`, `redes`, `usuarioConfirmado` | `entregar.mjs` se niega a marcar la entrega |
-| Confirmar la voz | `config/canal.json`: `voz.elegida` | `narrar-api.mjs` no genera |
-| Construir `PerroEstudio3D` | `herramientas/3d/caninos.py` | Se puede escribir y validar el prompt, no rodar |
-| Generar los sonidos de perro (gasta créditos: pedí OK) | `scripts/datos/sfx-elevenlabs.json` | `ladrido` es lejano y con eco: sirve solo fuera de cuadro |
 
 Del kit, no uses `luminoso`, `wireframe`, `energia` ni `cerebro`: son la estética luminosa del canal hermano. Siguen en el repositorio porque otras piezas los importan. Varias piezas traen colores de Gatopedia por defecto: pasales siempre `color`.
 

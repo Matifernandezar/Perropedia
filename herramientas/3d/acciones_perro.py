@@ -33,7 +33,7 @@ def resorte(u, rebote=0.14, vueltas=1.6):
 def neutro(pose="parado", pos=(0, 0, 0), giro=0.0, **k):
     p = POSES[pose] if isinstance(pose, str) else pose
     return dict(pose=con(p), pos=A(*pos), giro=float(giro), vuelta=180.0 if pose == "panza" else 0.0, eje=1.21, cola={}, boca=dict(abre=0.0, lengua=0.0, comisura=0.15, rizo=0.0, lado=0.0),
-                ojos=dict(abre=0.75, contento=0.0, pena=0.0, dureza=0.0, blanco=0.0), orejas=0.0, asim=0.0, vuelo=[0.0, 0.0], cara=dict(ceja=0.15, arruga=0.0, labio=0.0, cachete=0.0),
+                ojos=dict(abre=0.75, contento=0.0, pena=0.0, dureza=0.0, blanco=0.0), orejas=0.0, asim=0.0, vuelo=[0.0, 0.0], cara=dict(ceja=0.45, arruga=0.0, labio=0.0, cachete=0.0),
                 cab=[0.0, 0.0, 0.0], dcab=A(0, 0, 0), mirar=None, pupila=None, torsion=None, **k)
 
 
@@ -138,7 +138,7 @@ def grunir(S, t, k=1.0):
     """Hocico fruncido, belfos arriba y mirada fija: aviso serio. Se respeta y se da espacio."""
     v = 0.5 + 0.5 * np.sin(PI2 * 9 * t)
     S["boca"].update(abre=(0.13 + 0.03 * v) * k, comisura=-0.35 * k)
-    S["cara"].update(arruga=(0.95 + 0.10 * v) * k, labio=(0.95 + 0.08 * v) * k, ceja=-0.35 * k)
+    S["cara"].update(arruga=(0.95 + 0.10 * v) * k, labio=(0.95 + 0.08 * v) * k, ceja=0.45 - 0.85 * k)
     S["ojos"].update(dureza=k, abre=0.80)
     S["orejas"] += 0.6 * k
     S["dcab"] = S["dcab"] + A(0.05, 0, -0.18) * k

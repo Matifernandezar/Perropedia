@@ -2,7 +2,7 @@
 
 - **Título del episodio:** Mueve la cola, pero no quiere que lo toques
 - **Formato y duración:** vertical 1080x1920 (9:16), 30 fps, 60 a 75 segundos con cierre de redes de 4 a 6 s (183 palabras).
-- **Voz:** ElevenLabs, Malena Tango (provisoria, a confirmar), español rioplatense con voseo suave.
+- **Voz:** ElevenLabs, Malena Tango, español rioplatense con voseo suave.
 - **Estética:** 3D de estudio en Blender, SIN rayos X. Vereda y living de día, luz de tres puntos con principal cálida y relleno frío, foco selectivo y un set crema con pedestal para la maqueta del cerebro. Ámbar para el vínculo, turquesa para los datos, rojo-naranja solo para la cola de alerta y el error.
 - **Estructura:** gancho (0–4 s) → cola tensa y cola amistosa (4–18 s) → loop abierto del lado (18–22 s) → experimento (22–34 s) → mecanismo en maqueta (34–39 s) → giro: los otros perros lo notan (39–50 s) → error y qué hacer (50–63 s) → pregunta y placa (63–72 s).
 
