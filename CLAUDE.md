@@ -61,6 +61,8 @@ Antes de crear algo, buscalo acá. Todo lo reutilizable que hagas (perro, gesto,
 - `useMomento("x")` toma la **primera** vez que se dice la palabra en la escena y compara por prefijo: usar una palabra única.
 - Pausa final: `enSeg` apenas mayor que el fin de la última palabra; si es igual, la placa no aparece.
 - Commitear la voz y `entrega.json` **juntos**. No commitear marcadores mudos.
+- La voz real sale más pausada que la estimada: al generarla, comparar cuánto dura cada plano con los cuadros de su clip. Si la toma se queda corta se congela: usar `ida` (va y vuelve) en el `Plano` de `cola/escenas.tsx` o `tramos` enganchados a la palabra.
+- Después de la voz, correr `scripts/control-mezcla.sh <id>`: los que más tapan son los latidos, `suspenso`, `calidez` y los acordes cuando caen sobre el final de una frase.
 - EEVEE se cae en la nube (no hay placa de video): usar Cycles. En Blender 5.x el motor se llama `BLENDER_EEVEE`, no `BLENDER_EEVEE_NEXT`.
 - Tareas largas en segundo plano, con `timeout`; el rodaje saltea lo ya hecho, así que se puede relanzar.
 - Lo rápido (cola que se mueve, pelota, salto) necesita todos los cuadros reales: con cuadros intermedios deja «fantasmas».
@@ -75,4 +77,4 @@ Una sola hoja de cuadros por revisión (`bash scripts/cuadros.sh`). `npx tsc --n
 ## 8. Historial
 - 2026-12-29: repositorio armado a partir de la fábrica de Gatopedia, sin escenas ni sonidos de gatos. Compila, pasó la prueba de render y la cadena completa con un borrador (voz estimada, sincronía, frenos de voz y arrobas, `--blend`). Todavía no hay ningún video producido.
 - 2026-12-30: voz confirmada, nueve sonidos de perro generados, `PerroEstudio3D` construido (`caninos.py`) con 7 perros, 12 poses y 20 animaciones, 6 escenarios con objetos, una maqueta de hocicos y 22 tomas de biblioteca. Los 22 clips finales (1080×1920) ya están en `producciones/_biblioteca/3d/`: copiarlos, no volver a renderizarlos.
-- 2026-12-30, episodio 1 `2026-12-30-mueve-la-cola` («Mueve la cola, pero no quiere que lo toques»): fuentes, guion (183 palabras, ≈ 64 s + 2,4 s de placa), 15 tomas nuevas, 10 escenas `cola/` y música. Clips finales y `.blend` (uno por escenario, carpeta `blender/`) subidos. **Falta el OK del usuario para generar la voz** y los arrobas definitivos para la entrega.
+- 2026-12-30, episodio 1 `2026-12-30-mueve-la-cola` («Mueve la cola, pero no quiere que lo toques»): fuentes, guion (183 palabras, ≈ 64 s + 2,4 s de placa), 15 tomas nuevas, 10 escenas `cola/` y música. Clips finales y `.blend` (uno por escenario, carpeta `blender/`) subidos. Voz Malena Tango generada con OK del usuario el 2027-01-01 (68,2 s, sincronía 100 %, pausa final 2,4 s, ≈ 1:11). **Faltan los arrobas definitivos** para la entrega.

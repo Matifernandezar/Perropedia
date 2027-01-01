@@ -20,14 +20,22 @@ const CLIPS = {
   cola_amistosa: [63, 1], cola_alerta: [72, 1], parque_retrato: [90, 1],
 } as const;
 
-// Un plano: se ve entre `en` y `hasta`; `c0` = cuadro del clip con el que entra (corre a velocidad real); `bucle` lo repite.
-const Plano: React.FC<{ clip: keyof typeof CLIPS; en?: number; hasta?: number; c0?: number; velocidad?: number; bucle?: boolean; zoom?: number; foco?: [number, number]; golpe?: boolean; tramos?: [number, number][] }> = ({ clip, en = 0, hasta = 1e6, c0 = 0, velocidad = 1, bucle = false, zoom = 1, foco = [540, 800], golpe = true, tramos }) => {
+// Va y vuelve entre `b` y el final del clip cuando la voz dura más que la toma (vibraciones y meneos: el cambio de sentido no se nota).
+const vaiven = (t: number, n: number, b = 0) => {
+  const [m, a] = [n - 1, n - 1 - b];
+  if (t <= m) return t;
+  const r = (t - m) % (2 * a);
+  return r <= a ? m - r : b + r - a;
+};
+
+// Un plano: se ve entre `en` y `hasta`; `c0` = cuadro del clip con el que entra (corre a velocidad real); `bucle` lo repite; `ida` lo hace ir y volver desde ese cuadro.
+const Plano: React.FC<{ clip: keyof typeof CLIPS; en?: number; hasta?: number; c0?: number; velocidad?: number; bucle?: boolean; ida?: number; zoom?: number; foco?: [number, number]; golpe?: boolean; tramos?: [number, number][] }> = ({ clip, en = 0, hasta = 1e6, c0 = 0, velocidad = 1, bucle = false, ida, zoom = 1, foco = [540, 800], golpe = true, tramos }) => {
   const f = useCurrentFrame();
   if (f < en || f >= hasta) return null;
   const [n, k] = CLIPS[clip];
   const t = ((f - en) * velocidad) / k + c0;
   const z = zoom * (1 + (golpe && en > 0 ? 0.05 * (1 - tramoK(f, en, en + 9, CURVA.entra)) : 0));
-  return <Toma3D toma={{ src: `3d/3d-${clip}.mp4`, n, k }} c={tramos ? recorrerToma(f, tramos) : bucle ? t % (n - 1) : t} zoom={z} foco={foco} />;
+  return <Toma3D toma={{ src: `3d/3d-${clip}.mp4`, n, k }} c={tramos ? recorrerToma(f, tramos) : bucle ? t % (n - 1) : ida !== undefined ? vaiven(t, n, ida) : t} zoom={z} foco={foco} />;
 };
 
 // ---------- 1. gancho ----------
@@ -38,7 +46,7 @@ export const Gancho: React.FC = () => {
   return (
     <AbsoluteFill>
       <Sacudida golpes={[no + 2]} fuerza={12}>
-        <Plano clip="gancho" c0={Math.max(0, 50 - no)} zoom={z} foco={[520, 800]} />
+        <Plano clip="gancho" tramos={[[0, Math.max(0, 50 - no)], [no, 50], [no + 60, 110]]} zoom={z} foco={[520, 800]} />
       </Sacudida>
       <BordeAlarma fuerza={tramoK(f, no, no + 8) * 0.75} color="240,83,45" />
       <ChipTachado texto="¿SALUDA?" y={330} desde={-12} tacha={no + 1} color={AMBAR} />
@@ -55,7 +63,7 @@ export const Tension: React.FC = () => {
   const [alta, dura, vibra, eso] = [useMomento("alta", 0.2), useMomento("dura", 0.3), useMomento("vibra", 0.45), useMomento("Eso", 0.7)];
   return (
     <AbsoluteFill>
-      <Plano clip="detalle" hasta={eso} />
+      <Plano clip="detalle" hasta={eso} ida={40} />
       <Plano clip="tieso" en={eso} c0={12} />
       <BordeAlarma fuerza={0.55 * tramoK(f, 0, 8)} color="240,83,45" />
       {([["ALTA", alta, 420], ["DURA", dura, 560], ["CORTITA", vibra, 700]] as const).map(([t, d, y]) => (
@@ -65,7 +73,7 @@ export const Tension: React.FC = () => {
       <Sfx archivo="pop" en={alta} volumen={0.3} />
       <Sfx archivo="pop" en={dura} volumen={0.3} />
       <Sfx archivo="vibracion" en={vibra} volumen={0.3} duracion={18} />
-      <Sfx archivo="suspenso" en={eso} volumen={0.26} />
+      <Sfx archivo="suspenso" en={eso} volumen={0.17} />
     </AbsoluteFill>
   );
 };
@@ -82,11 +90,11 @@ export const Amistosa: React.FC = () => {
       <ChipLuz texto="A MEDIA ALTURA" y={425} desde={media} hasta={todo - 10} color={AMBAR} tamano={50} />
       <ArcoCola centro={[610, 850]} rx={270} ry={74} de={205} a={-25} punta="ambas" desde={barre} hasta={todo - 10} color={AMBAR} />
       <ChipLuz texto={<>MUEVE <Tinta c={AMBAR}>TODO EL CUERPO</Tinta></>} y={330} desde={todo + 6} color={AMBAR} tamano={54} />
-      <Sfx archivo="calidez" en={0} volumen={0.22} />
+      <Sfx archivo="calidez" en={0} volumen={0.13} />
       <Sfx archivo="pop" en={suelta} volumen={0.28} />
       <Sfx archivo="whoosh" en={barre} volumen={0.18} />
       {[0, 14, 28].map((d) => (
-        <Sfx key={d} archivo="golpeblando" en={todo + d} volumen={0.2} />
+        <Sfx key={d} archivo="golpeblando" en={todo + d} volumen={0.13} />
       ))}
     </AbsoluteFill>
   );
@@ -163,9 +171,12 @@ export const Notan: React.FC = () => {
   const { duracion } = useEscena();
   const fase = faseAcelerada(f, cor, duracion - 6, 1 / 24, 1 / 11);
   const late = Math.pow(Math.max(0, Math.sin(fase * Math.PI)), 6);
+  // La cola de la silueta se carga a la izquierda (cuadro 129) en «cargadas»: lo que sobra antes se gana yendo y volviendo desde un extremo del vaivén (98).
+  const d = Math.max(0, carg - 129) / 2;
+  const tramos: [number, number][] = [[0, Math.max(0, 129 - carg)], ...(d > 0 ? ([[98, 98], [98 + d, 98 - d]] as [number, number][]) : []), [carg, 129], [carg + 65, 194]];
   return (
     <AbsoluteFill>
-      <Plano clip="pantalla" hasta={pus - 2} c0={Math.max(0, 129 - carg)} />
+      <Plano clip="pantalla" hasta={pus - 2} tramos={tramos} />
       <Plano clip="ansioso" en={pus - 2} c0={2} />
       <ChipLuz texto={<>OTROS PERROS <Tinta c={DATO}>LO NOTAN</Tinta></>} y={255} desde={raro} hasta={carg - 8} color={DATO} tamano={54} />
       <ChipLuz texto={<>COLA A LA <Tinta c={ACERO}>IZQUIERDA</Tinta></>} y={255} desde={carg} hasta={pus - 10} color={ACERO} tamano={54} />
@@ -183,7 +194,7 @@ export const Notan: React.FC = () => {
       <Sfx archivo="whoosh" en={carg} volumen={0.16} />
       <Sfx archivo="gemido-perro" en={ans + 2} volumen={0.16} duracion={26} />
       {[0, 20, 36, 49].map((d) => (
-        <Sfx key={d} archivo="latido" en={cor + d} volumen={0.5} duracion={14} />
+        <Sfx key={d} archivo="latido" en={cor + d} volumen={0.28} duracion={14} />
       ))}
     </AbsoluteFill>
   );
@@ -197,7 +208,7 @@ export const ErrorCola: React.FC = () => {
   return (
     <AbsoluteFill>
       <Sacudida golpes={[error + 3]} fuerza={9}>
-        <Plano clip="cola_alerta" hasta={corte} zoom={1 + 0.1 * tramoK(f, error, corte)} foco={[230, 620]} />
+        <Plano clip="cola_alerta" hasta={corte} ida={0} zoom={1 + 0.1 * tramoK(f, error, corte)} foco={[230, 620]} />
       </Sacudida>
       {f < corte && <SoloAca centro={[205, 625]} rx={190} ry={235} fuerza={tramoK(f, solo - 6, solo + 4)} color={ALERTA} />}
       <Plano clip="colas" en={corte} c0={Math.max(0, 41 - (enr - corte))} />
@@ -218,7 +229,7 @@ export const Leer: React.FC = () => {
   const corte = pone - 4;
   return (
     <AbsoluteFill>
-      <Plano clip="tieso" hasta={corte} />
+      <Plano clip="tieso" hasta={corte} ida={0} />
       <Plano clip="retira" en={corte} c0={Math.max(0, 16 - Math.max(0, ace - corte - 6))} />
       <CalloutLuz de={[565, 600]} a={[330, 380]} numero={1} texto="OREJAS" color={DATO} desde={ore} hasta={corte - 10} tamano={52} />
       <CalloutLuz de={[735, 775]} a={[860, 960]} numero={2} texto="BOCA" color={DATO} desde={boca} hasta={corte - 10} tamano={52} />
@@ -229,8 +240,8 @@ export const Leer: React.FC = () => {
       <Sfx archivo="pop" en={boca} volumen={0.28} />
       <Sfx archivo="pop" en={cue} volumen={0.28} />
       <Sfx archivo="whoosh" en={ace + 6} volumen={0.16} />
-      <Sfx archivo="unas-piso" en={dale - 4} volumen={0.2} duracion={24} />
-      <Sfx archivo="acorde-sereno" en={dale} volumen={0.2} />
+      <Sfx archivo="unas-piso" en={dale - 4} volumen={0.13} duracion={24} />
+      <Sfx archivo="acorde-sereno" en={dale} volumen={0.12} />
     </AbsoluteFill>
   );
 };
@@ -247,15 +258,15 @@ export const Cierre: React.FC = () => {
   const f = useCurrentFrame();
   const [llegues, mira, der, izq, con] = [useMomento("llegues", 0.06), useMomento("miralo", 0.18), useMomento("derecha", 0.4), useMomento("izquierda", 0.48), useMomento("Contanos", 0.56)];
   // La cola llega a la derecha justo en «derecha» (cuadro 152 del clip) y a la izquierda justo en «izquierda» (164 + 24 por vaivén).
-  const vueltas = 24 * Math.max(0, Math.round((izq - der - 13) / 24));
-  const tramos: [number, number][] = [[der - 72, 78], [der + 2, 150], [der + 8, 154], [izq + 3, 162 + vueltas], [izq + 9, 166 + vueltas], [izq + 9 + 61 - vueltas, 227]];
+  const vueltas = 24 * Math.max(0, Math.round((izq - der - 18) / 24));
+  const tramos: [number, number][] = [[der - 72, 78], [der + 2, 150], [der + 8, 154], [izq + 3, 162 + vueltas], [izq + 20, 167 + vueltas], [izq + 20 + 60 - vueltas, 227]];
   return (
     <AbsoluteFill>
       <Plano clip="llega" hasta={mira} c0={Math.max(0, 66 - mira)} />
       <Plano clip="lado" en={mira} hasta={con + 10} tramos={tramos} />
       <TarjetaVotoLado letra="A" texto="DERECHA" icono={<Flecha color={AMBAR} />} color={AMBAR} borde={AMBAR} desde={der} x={795} y={400} ancho={400} alto={300} elegida={tramoK(f, der, der + 6) * (1 - tramoK(f, izq, izq + 6))} />
       <TarjetaVotoLado letra="B" texto="IZQUIERDA" icono={<Flecha color={ACERO} izquierda />} color={ACERO} borde={ACERO} desde={izq} x={285} y={400} ancho={400} alto={300} elegida={tramoK(f, izq, izq + 6)} />
-      {f >= con && <div style={{ position: "absolute", inset: 0, opacity: tramoK(f, con, con + 10) }}><AbsoluteFill style={{ filter: "blur(16px)", scale: "1.08" }}><Plano clip="parque_retrato" en={con} bucle golpe={false} /></AbsoluteFill></div>}
+      {f >= con && <div style={{ position: "absolute", inset: 0, opacity: tramoK(f, con, con + 10) }}><AbsoluteFill style={{ filter: "blur(16px)", scale: "1.08" }}><Plano clip="parque_retrato" en={con} ida={0} golpe={false} /></AbsoluteFill></div>}
       <PlacaFinal desde={con} titulo="¿A la *derecha* o a la *izquierda*?" tamanoTitulo={70} bajada="¿A o B? Contanos abajo" aviso={canal.aviso} fondo={0.8} />
       <Sfx archivo="llaves" en={Math.max(0, llegues - 8)} volumen={0.26} duracion={40} />
       <SfxBucle archivo="unas-piso" en={llegues + 6} hasta={mira} largo={24} volumen={0.16} />
