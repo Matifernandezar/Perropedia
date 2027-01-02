@@ -237,7 +237,7 @@ class Regla(TomaPerro):
         self.a, self.ru = U.autito()
 
     def toma(self, t):
-        S = neutro("sentado", pos=(-0.5, 0.8, 0), giro=-58)
+        S = neutro("sentado", pos=(-0.3, 2.4, 0), giro=-58)
         vivir(S, t)
         k1, k2 = np.clip((t - 2.35) / 0.8, 0, 1), tr(t, 3.6, 4.7)  # apoya en 2,75 s; llega en 4,7 s
         S["mirar"] = tuple(lerp(lerp((4, -18, 5), (-2.4, -5, 2.0), tr(t, 2.1, 2.5) * (1 - tr(t, 3.4, 3.8))), (3.0, -6, 1.5), tr(t, 3.5, 4.0)))
@@ -247,18 +247,18 @@ class Regla(TomaPerro):
         actuar(self.D, S)
         z = 8 * max(0, 1 - (k1 / 0.5) ** 2) + (0.35 * np.sin(np.pi * (k1 - 0.5) / 0.5) if k1 > 0.5 else 0)
         ap = 0.14 * np.exp(-((k1 - 0.55) / 0.10) ** 2)
-        self.g.location = (-2.35, -5.0, z)
+        self.g.location = (-2.75, -2.6, z)
         self.g.scale = (1 + ap, 1 + ap, 1 - 1.3 * ap)
         for o in self.g.children:
             o.hide_render = bool(k1 <= 0)
-        x = 9.0 - 6.7 * k2
-        self.a.location = (x, -5.6, 0)
+        x = 9.0 - 6.2 * k2
+        self.a.location = (x, -2.9, 0)
         self.a.rotation_euler = (0, 0, np.radians(180 + 16))
         self.a.scale = (0.80,) * 3
         for r in self.ru:
             r.rotation_euler = (0, (9 - x) / (0.52 * 0.8), 0)
         k = tr(t, 0, 6.0)
-        self.cam((0.6, -23 + 1.5 * k, 5.4), (0.05, -2, 3.30), 46, f=9)
+        self.cam((0.6, -23 + 1.5 * k, 5.4), (0.05, -2, 2.75), 47, f=9)
 
 
 # ---------- patio con toldo: los primeros auxilios ----------
@@ -296,7 +296,7 @@ class Sombra(Patio):
         actuar(self.D, S)
         x = S["pos"][0]
         self.correa.poner(self.D.mundo(self.D.j["cab"] + A(-0.02, -0.17, -0.40)), (x + 7.4, -2.4, 11.5), 1.05)
-        self.f.poner((2.5, -4.4, 0), np.clip((t - 1.7) / 0.9, 0, 1), -12)
+        self.f.poner((4.7, 0.9, 0), np.clip((t - 1.7) / 0.9, 0, 1), -12)
         k = tr(t, 0, 3.0)
         self.cam(lerp((-4.5, -23, 5.2), (4.0, -22, 4.6), k), lerp((-9.8, 0, 3.9), (0.3, 0, 3.5), k), 40, f=6)
 
@@ -336,7 +336,7 @@ class Agua(Patio):
         bajos = [self.D.mundo((xx, yy, 1.52)) for xx in (-0.7, -0.4, 0.0, 0.3) for yy in (-0.15, 0.15)]
         self.go.poner(bajos, t, tr(t, 1.2, 3.0))
         self.cc.poner(0.25 + 0.75 * tr(t, 0.3, 5.5) ** 0.6)
-        self.f.poner((3.6, -4.8, 0), np.clip((t - 0.2) / 0.9, 0, 1), -14)
+        self.f.poner((4.35, 2.2, 0), np.clip((t - 0.2) / 0.9, 0, 1), -14)
         k = tr(t, 0, 6.6)
         self.cam((4.6 - 1.6 * k, -21, 4.7), (0.45 - 0.35 * k, -0.4, 3.65), 42, f=6)
 

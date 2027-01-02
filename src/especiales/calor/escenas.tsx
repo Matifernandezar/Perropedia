@@ -98,9 +98,9 @@ export const Senales: React.FC = () => {
       <Plano clip="cara_calor" hasta={corte} tramos={[[0, 0], [baba, 92], [enc + 4, 134], [Math.max(enc + 30, corte), 172]]} />
       <Plano clip="tambalea" en={corte} ida={95} />
       <BordeAlarma fuerza={0.55 * tramoK(f, jad - 6, jad + 4)} color="240,83,45" />
-      <CalloutLuz de={[738, 1130]} a={[812, 300]} numero={1} texto="JADEO FUERTE" color={ALERTA} desde={jad} hasta={baba - 4} tamano={48} />
-      <CalloutLuz de={[600, 1175]} a={[262, 1290]} numero={2} texto="BABA ESPESA" color={ALERTA} desde={baba} hasta={enc - 4} tamano={48} />
-      <CalloutLuz de={[745, 870]} a={[765, 300]} numero={3} texto="ENCÍAS MUY ROJAS" color={ALERTA} desde={enc} hasta={corte - 8} tamano={48} />
+      <CalloutLuz de={[735, 1215]} a={[812, 300]} numero={1} texto="JADEO FUERTE" color={ALERTA} desde={jad} hasta={baba - 4} tamano={48} />
+      <CalloutLuz de={[510, 1165]} a={[262, 1290]} numero={2} texto="BABA ESPESA" color={ALERTA} desde={baba} hasta={enc - 4} tamano={48} />
+      <CalloutLuz de={[655, 880]} a={[765, 300]} numero={3} texto="ENCÍAS MUY ROJAS" color={ALERTA} desde={enc} hasta={corte - 8} tamano={48} />
       <ChipLuz texto={<><Tinta c={ALERTA}>4</Tinta> · TAMBALEO / SE ECHA</>} y={320} desde={tam} color={ALERTA} tamano={56} />
       {[jad, baba, enc, tam].map((d) => (
         <Sfx key={d} archivo="radar" en={d} volumen={0.2} duracion={20} />
@@ -114,15 +114,15 @@ export const Regla: React.FC = () => {
   const [enf, tras] = [useMomento("enfriá", 0.55), useMomento("trasladá", 0.82)];
   return (
     <AbsoluteFill>
-      <Plano clip="regla" tramos={[[0, Math.max(0, 74 - enf)], [enf - 6, 71], [enf + 8, 84], [tras - 6, 108], [tras + 26, 142], [tras + 64, 179]]} />
-      <Aparecer desde={2} hasta={enf - 10} x={540} y={300} tipo="pop">
+      <Plano clip="regla" tramos={[[0, Math.max(0, 74 - enf)], [enf - 6, 71], [enf + 8, 84], [enf + 18, 106], [tras + 10, 141], [tras + 48, 179]]} />
+      <Aparecer desde={2} hasta={enf - 20} x={540} y={300} tipo="pop">
         <Pildora color={PASO} tamano={60} texto={<>CASOS LEVES: <Contador valor={97} desde={2} duracion={16} estilo={{ color: PASO }} /><Tinta c={PASO}> %</Tinta></>} />
       </Aparecer>
-      <ChipLuz texto="SOBREVIVE · actuá temprano" y={410} desde={12} hasta={enf - 10} color={PASO} tamano={42} />
-      <ChipLuz texto={<><Tinta c={PASO}>1°</Tinta> ENFRIÁ</>} x={300} y={1290} desde={enf + 2} color={PASO} tamano={56} />
-      <ChipLuz texto={<><Tinta c={ACERO}>2°</Tinta> TRASLADÁ</>} x={765} y={1290} desde={tras + 2} color={ACERO} tamano={56} />
+      <ChipLuz texto="SOBREVIVE · actuá temprano" y={410} desde={12} hasta={enf - 20} color={PASO} tamano={42} />
+      <ChipLuz texto={<><Tinta c={PASO}>1°</Tinta> ENFRIÁ</>} y={290} desde={enf + 2} color={PASO} tamano={76} />
+      <ChipLuz texto={<><Tinta c={ACERO}>2°</Tinta> TRASLADÁ</>} y={430} desde={tras + 2} color={ACERO} tamano={76} />
       <Sfx archivo="gota-blip" en={enf} volumen={0.34} />
-      <Sfx archivo="motor" en={tras - 4} volumen={0.1} duracion={34} />
+      <Sfx archivo="motor" en={enf + 18} volumen={0.1} duracion={34} />
     </AbsoluteFill>
   );
 };
@@ -135,7 +135,7 @@ export const Pasos: React.FC = () => {
       <Plano clip="frena" hasta={dos} />
       <Plano clip="sombra" en={dos} tramos={[[dos, 22], [sombra, 58], [fresco, 84], [fresco + 36, 119]]} />
       <ChipLuz texto={<><Tinta c={PASO}>1</Tinta> · FRENÁ</>} y={300} desde={8} hasta={dos - 8} color={PASO} tamano={88} />
-      <ChipLuz texto={<><Tinta c={PASO}>2</Tinta> · SOMBRA</>} y={1235} desde={sombra} color={PASO} tamano={80} />
+      <ChipLuz texto={<><Tinta c={PASO}>2</Tinta> · SOMBRA</>} y={300} desde={sombra} color={PASO} tamano={88} />
       <Sfx archivo="golpeblando" en={20} volumen={0.36} />
       <Sfx archivo="unas-piso" en={dos + 4} volumen={0.16} duracion={40} />
       <Sfx archivo="golpeblando" en={sombra + 12} volumen={0.32} />
