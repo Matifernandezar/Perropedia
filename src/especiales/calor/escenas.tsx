@@ -161,8 +161,8 @@ export const Agua: React.FC = () => {
         <ChipLuz key={t} texto={t} x={x} y={1290} desde={d} hasta={corte - 8} color={PASO} tamano={48} />
       ))}
       <ChipLuz texto={<>CARA <Tinta c={ALERTA}>NO</Tinta></>} x={820} y={430} desde={cara} hasta={corte - 8} color={ALERTA} tamano={50} />
-      <Sello texto="NO TAPAR ✕" x={540} y={330} desde={golpe} color={ALERTA} tamano={108} rot={-5} />
-      <ChipLuz texto={<>LA TOALLA <Tinta c={ALERTA}>ATRAPA CALOR</Tinta></>} y={1265} desde={retiene} color={ALERTA} tamano={50} />
+      <Sello texto={"NO TAPAR\nCON TOALLA ✕"} x={540} y={355} desde={golpe} color={ALERTA} tamano={92} rot={-4} />
+      <ChipLuz texto={<Tinta c={ALERTA}>ATRAPA CALOR</Tinta>} y={1265} desde={retiene} color={ALERTA} tamano={50} />
       <SfxBucle archivo="agua-canilla" en={4} hasta={corte} largo={90} volumen={0.3} solape={10} />
       <Sfx archivo="roce" en={corte + 8} volumen={0.22} />
       <Sfx archivo="golpe" en={golpe + 4} volumen={0.42} />

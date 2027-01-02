@@ -197,7 +197,7 @@ export const Sello: React.FC<{ texto: string; x: number; y: number; desde: numbe
   const sale = hasta === undefined ? 1 : 1 - tramoK(f, hasta, hasta + 8, CURVA.sale);
   return (
     <div style={{ position: "absolute", left: x, top: y, translate: "-50% -50%", pointerEvents: "none" }}>
-      <div style={{ scale: String(2.7 - 1.7 * cae + rebote), rotate: `${rot + (1 - cae) * 10}deg`, opacity: Math.min(1, cae * 1.6) * sale, padding: `${tamano * 0.1}px ${tamano * 0.34}px`, borderRadius: tamano * 0.16, border: `${tamano * 0.09}px solid ${color}`, outline: `${tamano * 0.03}px solid ${color}`, outlineOffset: tamano * 0.05, background: "rgba(10,18,32,0.82)", color, fontFamily: FUENTE_TEXTO, fontWeight: 900, fontSize: tamano, letterSpacing: tamano * 0.04, lineHeight: 1.05, whiteSpace: "nowrap", textShadow: `0 0 ${tamano * 0.2}px ${color}88`, boxShadow: `0 ${tamano * 0.12}px ${tamano * 0.4}px rgba(0,0,0,0.6)` }}>
+      <div style={{ scale: String(2.7 - 1.7 * cae + rebote), rotate: `${rot + (1 - cae) * 10}deg`, opacity: Math.min(1, cae * 1.6) * sale, padding: `${tamano * 0.1}px ${tamano * 0.34}px`, borderRadius: tamano * 0.16, border: `${tamano * 0.09}px solid ${color}`, outline: `${tamano * 0.03}px solid ${color}`, outlineOffset: tamano * 0.05, background: "rgba(10,18,32,0.82)", color, fontFamily: FUENTE_TEXTO, fontWeight: 900, fontSize: tamano, letterSpacing: tamano * 0.04, lineHeight: 1.05, whiteSpace: "pre", textAlign: "center", textShadow: `0 0 ${tamano * 0.2}px ${color}88`, boxShadow: `0 ${tamano * 0.12}px ${tamano * 0.4}px rgba(0,0,0,0.6)` }}>
         {texto}
       </div>
     </div>

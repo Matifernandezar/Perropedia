@@ -24,7 +24,7 @@ Si a tu perro le da un golpe de calor en pleno paseo, no vas a tener tiempo de b
 
 — **Escena 5 · Fichas físicas, del sol a la sombra.** «Uno: frená el paseo de inmediato. Dos: llevalo a la sombra o a un cuarto fresco.»: la ficha 1 cae cuando el perro frena en la vereda; con «Dos» camina del sol a la sombra azul de un toldo rayado y cae la ficha 2. Rótulos «1 · FRENÁ» y «2 · SOMBRA».
 
-— **Escena 6 · Plano lateral, manguera y toalla.** «Tres: echale agua fresca directo de la canilla sobre cuello, tronco y panza, evitando la cara, y no lo tapes con una toalla mojada porque retiene el calor.»: agua 3D de una manguera de jardín sobre cuello, tronco y panza: el pelo se oscurece y se junta en mechones, gotea y moja el piso; la cabeza queda seca. Con «no lo tapes» dos manos bajan una toalla y cae el sello rojo-naranja «NO TAPAR ✕»; la toalla se entibia de color con «retiene el calor».
+— **Escena 6 · Plano lateral, manguera y toalla.** «Tres: echale agua fresca directo de la canilla sobre cuello, tronco y panza, evitando la cara, y no lo tapes con una toalla mojada porque retiene el calor.»: agua 3D de una manguera de jardín sobre cuello, tronco y panza: el pelo se oscurece y se junta en mechones, gotea y moja el piso; la cabeza queda seca. Con «no lo tapes» dos manos bajan una toalla y cae el sello rojo-naranja «NO TAPAR CON TOALLA ✕»; la toalla se entibia de color con «retiene el calor».
 
 — **Escena 7 · Dolly lateral con ventilador de pie.** «Cuatro: sumale aire con un ventilador o aire acondicionado para acelerar la evaporación.»: cintas de aire turquesa macizas pasan junto al perro mojado, las orejas vuelan, sube vapor suave y la luz pasa de ámbar a azul acero. Rótulos «4 · SUMÁ AIRE» y «EVAPORACIÓN ACTIVA ✓».
 
