@@ -18,7 +18,7 @@ export const PortadaCalor: React.FC = () => (
       titulo={"GOLPE DE\n*CALOR*"}
       bajada="enfriá primero"
       acento={COLOR.coral}
-      tamano={212}
+      tamano={196}
       top={250}
       marca={false}
       velo={0.35}

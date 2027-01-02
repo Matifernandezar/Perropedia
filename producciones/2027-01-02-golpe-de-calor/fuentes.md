@@ -12,15 +12,16 @@ Consultadas el 2027-01-02. Solo fuentes que se leyeron de verdad.
 | [F6] | Bruchim et al., *Temperature*, 2017. https://pmc.ncbi.nlm.nih.gov/articles/PMC5800390/ | Revisión, texto completo | El ambiente muy húmedo como factor de riesgo | Moderado |
 | [F7] | Cornell, Riney Canine Health Center, «Heatstroke: A medical emergency». https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-information/heatstroke-medical-emergency | Divulgación universitaria | Empezar a enfriar enseguida con agua fresca y seguir con aire acondicionado en el viaje; señales; daño de riñón y coagulación; riesgo con humedad | Alto (consenso clínico) |
 | [F8] | PetMD, «Heat Stroke in Dogs». https://www.petmd.com/dog/emergency/common-emergencies/e_dg_heat_stroke | Divulgación veterinaria | Encías enrojecidas, tambaleo, nunca hielo | Moderado |
+| [F9] | BVNA (asociación británica de enfermería veterinaria), «Cool first, transport second». https://bvna.org.uk/blog/cool-first-transport-second-recognising-and-responding-to-heatstroke-in-our-pets/ | Divulgación profesional | Enfriar antes de trasladar y llamar mientras tanto; agua más fresca que el perro + aire en movimiento; la toalla mojada es un consejo anticuado y menos eficaz; evitar baños con hielo; señales y perros de más riesgo | Alto (consenso clínico) |
 
-## Fuentes del pedido que no se pudieron abrir
-- RVC, «cool first, transport second» (https://www.rvc.ac.uk/vetcompass/news/the-rvc-urges-owners-of-hot-dogs-to-cool-first-transport-second) y BVNA (https://bvna.org.uk/blog/cool-first-transport-second-recognising-and-responding-to-heatstroke-in-our-pets/): la red de esta sesión las bloquea. Lo que se usa de ellas está confirmado en los estudios del mismo equipo ([F1] a [F4]).
+## Fuente del pedido que no se pudo leer
+- RVC, «cool first, transport second» (https://www.rvc.ac.uk/vetcompass/news/the-rvc-urges-owners-of-hot-dogs-to-cool-first-transport-second): el sitio rechaza la lectura automática. Lo que se usa está confirmado en los estudios del mismo equipo ([F1] a [F4]) y en [F9].
 
 ## Matices
 - **«Cuando sube la humedad»:** la humedad es un factor de riesgo documentado [F6] [F7], pero el estudio que da la mayoría de casos en paseos y juegos [F1] no midió la humedad. Son dos datos ciertos que la frase une. Propuesta: «cuando hace calor o hay mucha humedad».
 - **97 %:** la cifra sale de la gravedad, no de la rapidez: sobrevive el 97,8 % de los casos **leves** y el 43,2 % de los **graves** [F4]. Por eso en pantalla dice «CASOS LEVES: 97 %» y no «si se actúa temprano».
 - **74 %:** es la parte de los casos con causa conocida que empezó con ejercicio (caminar, correr, jugar), en clínicas del Reino Unido [F1]. No es el riesgo de un perro en particular.
-- **Toalla mojada:** taparlo puede frenar el aire y la evaporación [F3]. Es un razonamiento de las guías, no un ensayo en perros, y PetMD [F8] todavía la menciona para el viaje. Una toalla debajo del perro no es lo que muestra el video.
+- **Toalla mojada:** taparlo puede frenar el aire y la evaporación [F3], y BVNA la da por consejo anticuado y menos eficaz [F9]. Que «retiene el calor» es un razonamiento de las guías, no un ensayo en perros, y PetMD [F8] todavía la menciona para el viaje. Una toalla debajo del perro no es lo que muestra el video.
 - **Otros métodos:** sumergir en agua fría también está recomendado para perros jóvenes y sanos [F3]; no se nombra porque en un paseo casi nunca es posible y necesita control.
 
 ## Afirmaciones descartadas

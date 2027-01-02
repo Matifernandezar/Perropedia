@@ -29,6 +29,7 @@ Fuentes:
 - Hall et al., 2023, Veterinary Sciences: https://pmc.ncbi.nlm.nih.gov/articles/PMC10385239/
 - Hall et al., 2021, Scientific Reports: https://pmc.ncbi.nlm.nih.gov/articles/PMC7994647/
 - Romanucci y Della Salda, 2013: https://pmc.ncbi.nlm.nih.gov/articles/PMC7337213/
+- BVNA, «Cool first, transport second»: https://bvna.org.uk/blog/cool-first-transport-second-recognising-and-responding-to-heatstroke-in-our-pets/
 - Cornell, Riney Canine Health Center: https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-information/heatstroke-medical-emergency
 
 Contenido educativo. No reemplaza la consulta con un veterinario.

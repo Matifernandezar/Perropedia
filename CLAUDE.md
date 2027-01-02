@@ -79,7 +79,7 @@ Antes de crear algo, buscalo acá. Todo lo reutilizable que hagas (perro, gesto,
 - Muestreo antes del render final: `--escala 30 --spp 4 --dens 0.12` y un cuadro de cada nueve (≈ 2 s por cuadro) alcanza para juzgar el movimiento de una toma.
 - `scripts/cuadros.sh`: hasta dos a la vez; con tres se pisan la caché y una falla.
 - En `episodio.sh`, `retira`, `saludo` y todo lo que tenga la cola en movimiento van con modo `todos`.
-- Red de la nube: responden PubMed (`eutils.ncbi.nlm.nih.gov`), `petmd.com` y `vet.cornell.edu`; varias webs veterinarias están bloqueadas.
+- Red de la nube: responden PubMed (`eutils.ncbi.nlm.nih.gov`), `petmd.com`, `vet.cornell.edu` y `bvna.org.uk` (`rvc.ac.uk` rechaza la lectura automática); varias webs veterinarias están bloqueadas.
 
 ## 7. Ahorro de tokens
 Una sola hoja de cuadros por revisión (`bash scripts/cuadros.sh`). `npx tsc --noEmit -p .` antes de renderizar. Filtrar salidas con `grep -v -i "undici\|trace-warn"`. Cambios puntuales, no reescribir archivos grandes.
@@ -88,3 +88,4 @@ Una sola hoja de cuadros por revisión (`bash scripts/cuadros.sh`). `npx tsc --n
 - 2026-12-29: repositorio armado a partir de la fábrica de Gatopedia, sin escenas ni sonidos de gatos. Compila, pasó la prueba de render y la cadena completa con un borrador (voz estimada, sincronía, frenos de voz y arrobas, `--blend`). Todavía no hay ningún video producido.
 - 2026-12-30: voz confirmada, nueve sonidos de perro generados, `PerroEstudio3D` construido (`caninos.py`) con 7 perros, 12 poses y 20 animaciones, 6 escenarios con objetos, una maqueta de hocicos y 22 tomas de biblioteca. Los 22 clips finales (1080×1920) ya están en `producciones/_biblioteca/3d/`: copiarlos, no volver a renderizarlos.
 - 2026-12-30, episodio 1 `2026-12-30-mueve-la-cola` («Mueve la cola, pero no quiere que lo toques»): fuentes, guion (183 palabras, ≈ 64 s + 2,4 s de placa), 15 tomas nuevas, 10 escenas `cola/` y música. Clips finales y `.blend` (uno por escenario, carpeta `blender/`) subidos. Voz Malena Tango generada con OK del usuario el 2027-01-01 (68,2 s, sincronía 100 %, pausa final 2,4 s, ≈ 1:11). **Faltan los arrobas definitivos** para la entrega.
+- 2027-01-02, episodio 2 `2027-01-02-golpe-de-calor` («Golpe de calor: enfriá primero, trasladá después»): guion del usuario textual (193 palabras), nueve fuentes, 15 tomas nuevas, 10 escenas `calor/`, portada y borrador mudo de 73,8 s enviado. **Falta el OK del usuario** para la voz (con el ritmo del episodio 1 se iría a ≈ 81 s: el borrador supone la voz 12 % más ágil).

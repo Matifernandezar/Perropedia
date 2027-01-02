@@ -24,7 +24,7 @@
 
 ## Qué está demostrado y qué no
 - **Bien respaldado:** la mayoría de los casos con causa conocida empieza con ejercicio, no en un auto [F1]; hay que enfriar antes de trasladar [F3] [F7]; puede haber daño que aparece horas o días después [F5].
-- **Evidencia limitada:** que la toalla mojada encima retenga calor. Es lo que explican las guías, sin ensayo en perros [F3].
+- **Evidencia limitada:** que la toalla mojada encima retenga calor. Es lo que explican las guías, sin ensayo en perros [F3] [F9].
 - **Unión de dos datos:** «caminando o jugando» [F1] y «cuando sube la humedad» [F6] [F7] son ciertos por separado. Ver `fuentes.md`.
 
 ## Duración
