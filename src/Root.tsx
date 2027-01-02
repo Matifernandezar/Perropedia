@@ -6,6 +6,7 @@ import { PruebaRender } from "./pruebas/PruebaRender";
 import { VIDEO_DEMO } from "./demo/videoDemo";
 import { PlacaDemo } from "./especiales";
 import { PortadaCola } from "./especiales/cola/portada";
+import { PortadaCalor } from "./especiales/calor/portada";
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -14,6 +15,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="PruebaRender" component={PruebaRender} width={1080} height={1920} fps={30} durationInFrames={90} />
     <Composition id="Placa-Final" component={PlacaDemo} width={1080} height={1920} fps={30} durationInFrames={150} />
     {/* Portadas: se exportan con `remotion still` y el --public-dir de su producción. */}
+    <Composition id="Portada-Calor" component={PortadaCalor} width={1080} height={1920} fps={30} durationInFrames={30} />
     <Composition id="Portada-Cola" component={PortadaCola} width={1080} height={1920} fps={30} durationInFrames={30} />
   </>
 );

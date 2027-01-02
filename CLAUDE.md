@@ -49,13 +49,19 @@ Antes de crear algo, buscalo acá. Todo lo reutilizable que hagas (perro, gesto,
   - `maquetas_perro.py` → `MaquetaCerebro(pos, t)` + `tirar(k)`: dos mitades opacas de color con cables cruzados que mueven una cola (control del lado contrario).
   - `tomas_cola.py` (15 tomas): `gancho, detalle, tieso, retira, saludo, cuerpo, lado, llega, bari, bhumano, bperro, cerebro, pantalla, ansioso, colas`. Clips en `producciones/2026-12-30-mueve-la-cola/recursos/3d/`.
   - Kit `lenguaje` → `ArcoCola` (flecha curva que marca para dónde va la cola), `SoloAca` (oscurece todo menos un óvalo) y `ChipTachado`. `Plano` y `Flecha` en `cola/escenas.tsx`.
+- **Calor y primeros auxilios** (episodio «Golpe de calor»):
+  - `emergencia_perro.py` → `Mojado(D).poner(w)` + `zona_mojada(p, cuello, tronco, panza)` (pelo que se oscurece y se junta en mechones; la cabeza queda seca), `Chorro`, `Goteo`, `Charco`, `manguera`, `canilla`, `Baba(D)`, `Encias(D).rojo(k)`, `ToallaLomo(D)` (baja, apoya y se entibia de color), `ManoAgarra(r)` (mano cerrada sobre algo; `espejo` = la otra mano), `Telefono("busca"|"llama")`, `Ficha(n)` (moneda con número que cae), `ventilador_pie`, `Cintas` (aire macizo), `patio_toldo()` (sol a la izquierda, sombra en el origen), `manta_camilla`, `gota_escultura`, `autito`, `botella`, `cuenco_plegable`.
+  - `escenarios_perro.py` → `pared_lisa()` (pared petróleo de `vereda()` para portadas).
+  - `tomas_calor.py` (15 tomas + `portada`): `gancho, celular, paseo, cara_calor, tambalea, regla, frena, sombra, agua, toalla, aire, llama, camilla, camilla_cara, cierre`. Gestos sueltos ahí mismo: `acalorado(S, t)` (jadeo de calor, no de contento) y `aliviado(S, t)`. Clips en `producciones/2027-01-02-golpe-de-calor/recursos/3d/`.
+  - Escenas `calor/` (`src/especiales/calor/escenas.tsx`) y portada `Portada-Calor`.
+- **Subtítulos con dos colores:** `video.json → subtitulosDestacados` acepta una lista de `{ frases, color }` (rojo-naranja para alertas, turquesa para pasos seguros).
 - **Render de un episodio** `herramientas/3d/episodio.sh`: vuelta 1 = todas las tomas a medio paso en calidad final (alcanza para el borrador, la mitad del tiempo); vuelta 2 = completa los cuadros que faltan. Se puede cortar y relanzar.
 - **Música** `cuerdas-pulsadas` (16 s, bucle sin costura; `video.json → musica`, volumen 0,05).
 - **Montaje:** `Montaje3D`, `Clip3D` y `Toma3D` (kit `montaje` y `tresd`): clips 3D enganchados a la voz.
 - **Portada:** `PortadaShort` (kit `portada`; `velo` = cuánto oscurece detrás del título). Patrón en `src/especiales/cola/portada.tsx` (`Portada-Cola`) + toma `portada` de `tomas_cola.py`: perro grande de reojo, pared petróleo lisa, título de tres palabras, rayitas de vibración en la cola. Fondo con `rodaje.py tomas_cola <carpeta> portada --cuadros 0 --escala 150 --spp 40` → `recursos/portada-3d.jpg` → `npx remotion still src/index.ts Portada-Cola <id>/portada.png --frame=20 --public-dir=<id>/recursos`. Título y cara entre y 240 y 1680: la grilla de Instagram recorta el resto. Lleva el logo sin arroba.
 - **Rótulos:** `ChipLuz`, `CalloutLuz`, `PasosLuz`, `MarcadorGuardado` (kit `rotulos`), `Aparecer`, `Sello`, `Tachado` (kit `efectos`), `VotacionAB`, `VotacionLado` (kit `votacion`), `Contador`, `BarraDato` (kit `graficos`), `TermometroFelino` (kit `calor`; pasarle los rangos del perro), `PortadaShort` (kit `portada`).
 - **Enganche con la voz:** `useMomento("palabra")`, `Sfx`, `SfxBucle`, `conNivelSfx` (`src/especiales/comun.tsx`).
-- **Sonidos:** `producciones/_plantilla/recursos/sfx/CATALOGO.md`. De perro: `ladrido-cercano, jadeo-perro, gemido-perro, grunido-perro, unas-piso, sacudida-perro, toma-agua-perro, pelota-pica, olfateo-perro` (y `ladrido`, lejano).
+- **Sonidos:** `producciones/_plantilla/recursos/sfx/CATALOGO.md`. De perro: `ladrido-cercano, jadeo-perro, gemido-perro, grunido-perro, unas-piso, sacudida-perro, toma-agua-perro, pelota-pica, olfateo-perro` (y `ladrido`, lejano). Agua: `agua-canilla` (bucle).
 - **No usar del kit:** `luminoso`, `wireframe`, `energia`, `cerebro` (estética de Gatopedia). Quedan porque otras piezas los importan. Varias piezas traen colores de Gatopedia por defecto: pasales siempre `color`.
 
 ## 6. Trampas conocidas
@@ -64,6 +70,9 @@ Antes de crear algo, buscalo acá. Todo lo reutilizable que hagas (perro, gesto,
 - Commitear la voz y `entrega.json` **juntos**. No commitear marcadores mudos.
 - La voz real sale más pausada que la estimada: al generarla, comparar cuánto dura cada plano con los cuadros de su clip. Si la toma se queda corta se congela: usar `ida` (va y vuelve) en el `Plano` de `cola/escenas.tsx` o `tramos` enganchados a la palabra.
 - Después de la voz, correr `scripts/control-mezcla.sh <id>`: los que más tapan son los latidos, `suspenso`, `calidez` y los acordes cuando caen sobre el final de una frase.
+- Dos cajas cruzadas del mismo espesor (una cruz) se ven negras en el medio: darles espesores apenas distintos.
+- Vidrio o agua con transmisión apoyados en el piso salen negros: para un charco usar `Alpha` con brillo (`Charco`).
+- Duración: estimar con `voz-estimada` y sumar 6 % (ritmo real de Malena Tango en el episodio 1). Mandan las letras, no solo las palabras.
 - EEVEE se cae en la nube (no hay placa de video): usar Cycles. En Blender 5.x el motor se llama `BLENDER_EEVEE`, no `BLENDER_EEVEE_NEXT`.
 - Tareas largas en segundo plano, con `timeout`; el rodaje saltea lo ya hecho, así que se puede relanzar.
 - Lo rápido (cola que se mueve, pelota, salto) necesita todos los cuadros reales: con cuadros intermedios deja «fantasmas».

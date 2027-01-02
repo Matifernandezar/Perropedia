@@ -1,0 +1,128 @@
+{
+  "id": "2027-01-02-golpe-de-calor",
+  "formato": "short",
+  "mostrarSubtitulos": true,
+  "mostrarGuias": false,
+  "acabado": true,
+  "subtitulosBanda": true,
+  "marcaDeAgua": true,
+  "colorSubtitulo": "#F5A524",
+  "escenas": [
+    {
+      "id": "gancho",
+      "tipo": "animada",
+      "componente": "calor/gancho",
+      "narracion": "Si a tu perro le da un golpe de calor en pleno paseo, no vas a tener tiempo de buscar qué hacer. Guardá este video ahora porque enfriar rápido salva vidas."
+    },
+    {
+      "id": "contexto",
+      "tipo": "animada",
+      "componente": "calor/contexto",
+      "narracion": "No hace falta un día extremo ni un auto cerrado: la mayoría de los casos pasan caminando o jugando cuando sube la humedad."
+    },
+    {
+      "id": "senales",
+      "tipo": "animada",
+      "componente": "calor/senales",
+      "narracion": "Prestá atención a estas señales: jadeo exagerado, baba espesa, encías rojo intenso, tambaleo o se echa y no quiere seguir."
+    },
+    {
+      "id": "regla",
+      "tipo": "animada",
+      "componente": "calor/regla",
+      "narracion": "Ante la duda, seguí la regla veterinaria de oro: enfriá primero y trasladá después."
+    },
+    {
+      "id": "pasos",
+      "tipo": "animada",
+      "componente": "calor/pasos",
+      "narracion": "Uno: frená el paseo de inmediato. Dos: llevalo a la sombra o a un cuarto fresco."
+    },
+    {
+      "id": "agua",
+      "tipo": "animada",
+      "componente": "calor/agua",
+      "narracion": "Tres: echale agua fresca directo de la canilla sobre cuello, tronco y panza, evitando la cara, y no lo tapes con una toalla mojada porque retiene el calor."
+    },
+    {
+      "id": "aire",
+      "tipo": "animada",
+      "componente": "calor/aire",
+      "narracion": "Cuatro: sumale aire con un ventilador o aire acondicionado para acelerar la evaporación."
+    },
+    {
+      "id": "clinica",
+      "tipo": "animada",
+      "componente": "calor/clinica",
+      "narracion": "Cinco: llamá a la clínica mientras bajás su temperatura y llevalo igual aunque parezca recuperado, porque por dentro puede seguir sufriendo daño en los órganos."
+    },
+    {
+      "id": "aviso",
+      "tipo": "animada",
+      "componente": "calor/aviso",
+      "narracion": "Este video es solo informativo y no reemplaza al veterinario."
+    },
+    {
+      "id": "cierre",
+      "tipo": "animada",
+      "componente": "calor/cierre",
+      "narracion": "¿Salís a pasear con agua fresca? Contanos abajo, compartilo y seguinos en Perropedia."
+    }
+  ],
+  "musica": {
+    "archivo": "cuerdas-pulsadas",
+    "volumen": 0.05,
+    "porEscena": {
+      "gancho": 0.8,
+      "aviso": 0.8,
+      "cierre": 1.25
+    },
+    "silencios": [
+      {
+        "palabra": "Uno",
+        "duracionSeg": 0.5
+      }
+    ],
+    "entradaSeg": 0.4,
+    "salidaSeg": 2
+  },
+  "pausas": [],
+  "subtitulosDestacados": [
+    {
+      "color": "#F0532D",
+      "frases": [
+        "golpe de calor",
+        "jadeo exagerado",
+        "baba espesa",
+        "encías rojo intenso",
+        "tambaleo",
+        "no quiere seguir",
+        "evitando la cara",
+        "no lo tapes",
+        "toalla mojada",
+        "retiene el calor",
+        "daño en los órganos"
+      ]
+    },
+    {
+      "color": "#27B5B0",
+      "frases": [
+        "enfriar rápido",
+        "enfriá primero",
+        "trasladá después",
+        "frená el paseo",
+        "sombra",
+        "cuarto fresco",
+        "agua fresca",
+        "canilla",
+        "cuello tronco y panza",
+        "ventilador",
+        "aire acondicionado",
+        "evaporación",
+        "llamá a la clínica",
+        "llevalo igual",
+        "no reemplaza al veterinario"
+      ]
+    }
+  ]
+}

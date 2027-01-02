@@ -6,6 +6,7 @@ import type { EscenaAnimada } from "../video/tipos";
 import canal from "../../config/canal.json";
 import { PlacaFinal } from "./kit/redes";
 import * as cola from "./cola/escenas";
+import * as calor from "./calor/escenas";
 
 // Placa de marca sola: para probarla o como cierre rápido de un borrador.
 const PlacaMarca: React.FC<{ escena: EscenaAnimada }> = () => <PlacaFinal titulo="¿*A* o *B*?" bajada="Comentá abajo" aviso={canal.aviso} fondo={1} />;
@@ -22,6 +23,16 @@ const REGISTRO: Record<string, React.FC<{ escena: EscenaAnimada }>> = {
   "cola/error": cola.ErrorCola,
   "cola/leer": cola.Leer,
   "cola/cierre": cola.Cierre,
+  "calor/gancho": calor.Gancho,
+  "calor/contexto": calor.Contexto,
+  "calor/senales": calor.Senales,
+  "calor/regla": calor.Regla,
+  "calor/pasos": calor.Pasos,
+  "calor/agua": calor.Agua,
+  "calor/aire": calor.Aire,
+  "calor/clinica": calor.Clinica,
+  "calor/aviso": calor.Aviso,
+  "calor/cierre": calor.Cierre,
 };
 
 export const EscenaEspecial: React.FC<{ escena: EscenaAnimada }> = ({ escena }) => {

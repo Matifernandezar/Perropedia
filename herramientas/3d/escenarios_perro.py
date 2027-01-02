@@ -630,6 +630,19 @@ def vereda(casa=True, arbolito=True):
         X.caja((x, 19.5, h / 2), (52, 5, h), X.mat_ruido(f"vecina{x}", tuple(v * 0.88 for v in c), c, 0.8, 0.9, 0.2))
 
 
+def pared_lisa(c1=(0.022, 0.135, 0.160), c2=(0.034, 0.185, 0.210)):
+    """Para portadas: la pared de `vereda()` queda lisa y de un color que resalta al perro (petróleo), sin puerta, ventana ni macetas."""
+    m = X.mat_ruido("revoque_portada", c1, c2, 0.8, 0.92, 0.3)
+    for o in [o for o in bpy.data.objects if o.type == "MESH"]:
+        n = [s.material.name for s in o.material_slots if s.material]
+        y = float(np.mean([(o.matrix_world @ e.Vector(c)).y for c in o.bound_box]))
+        if any(k.startswith("revoque") for k in n):
+            for s in o.material_slots:
+                s.material = m
+        elif 13 < y < 17.6 and not any(k.startswith("zocalo") for k in n):
+            o.hide_render = True
+
+
 def patio(pasto_n=60000, con_cucha=True):
     """Patio de casa: piso de ladrillo, cantero de césped, paredón claro con enredadera, macetas y cucha de madera."""
     cielo(semilla=8.0)
@@ -734,7 +747,7 @@ def consultorio_perro(mesa=False):
     # cartel con cruz y huella
     X.caja((4.5, y - 0.2, 18.5), (9.5, 0.5, 9.5), e.mat("placa", CREMA, 0.5), 0.8)
     cr = e.mat("cruz", (0.03, 0.50, 0.44), 0.45)
-    for t in ((2.3, 0.35, 7.2), (7.2, 0.35, 2.3)):
+    for t in ((2.3, 0.35, 7.2), (7.2, 0.40, 2.3)):  # espesores distintos: dos caras en el mismo plano se ven negras
         X.caja((4.5, y - 0.55, 18.5), t, cr, 0.25)
     for x, z, rr in ((0, -0.34, 0.68), (-0.80, 0.52, 0.30), (-0.29, 0.98, 0.32), (0.31, 0.98, 0.32), (0.82, 0.52, 0.30)):
         X.bola((4.5 + x, y - 0.80, 18.5 + z), (rr, 0.05, rr * 0.88), e.mat("huella_v", CREMA, 0.5))

@@ -21,6 +21,8 @@ python3.13 -m venv ~/bl && ~/bl/bin/pip install -q bpy==5.3.1 numpy scipy scikit
 | `acciones_perro.py` | **Sus animaciones**, por capas: `S = neutro("sentado"); vivir(S, t); jadear(S, t); actuar(D, S)` |
 | `escenarios_perro.py` | **Escenarios y objetos** a escala del perro: parque, vereda, patio, living, consultorio, estudio |
 | `maquetas_perro.py` | Maquetas didácticas **opacas**: hocico largo y corto cortados por la mitad, con mueble de exhibición |
+| `emergencia_perro.py` | Calor y primeros auxilios: pelo mojado, chorro, gotas, charco, manguera, toalla, fichas con número, teléfono en mano, ventilador de pie, patio con toldo, manta de camilla |
+| `tomas_calor.py` | Episodio «Golpe de calor» (15 tomas + portada) |
 | `tomas_perro.py` | **22 tomas listas**; buen punto de partida para las de un video |
 | `rapidos.py` | Lista los tramos con movimiento rápido, que necesitan todos los cuadros reales; `--faltan <toma>` da los cuadros listos para `rodaje.py --cuadros` |
 | `montar.sh` | PNG → MP4 de 1080×1920; con `k = 2` agrega un cuadro intermedio |

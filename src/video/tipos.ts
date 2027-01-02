@@ -130,8 +130,10 @@ export type VideoProps = {
   transiciones?: boolean | Transicion;
   segmentosAudio?: { desdeSeg: number; hastaSeg: number; enSeg: number }[]; // lo arma construirProps
   musica?: MusicaVideo; // música de fondo continua debajo de la voz (ver MusicaFondo.tsx)
-  subtitulosDestacados?: { frases: string[]; color?: string }; // frases clave siempre resaltadas en los subtítulos (dorado por defecto)
+  subtitulosDestacados?: FrasesDestacadas | FrasesDestacadas[]; // frases clave siempre resaltadas en los subtítulos; con una lista, cada grupo lleva su color (alerta, paso seguro…)
 };
+
+export type FrasesDestacadas = { frases: string[]; color?: string };
 
 // Música de fondo: `archivo` = recursos/sfx/<archivo>.wav en bucle; `volumen` base (0.08 ≈ −22 dB, debajo de la voz);
 // `porEscena` multiplica el volumen por id de escena (1,6 = crece); `silencios` = cortes breves al final de una palabra.

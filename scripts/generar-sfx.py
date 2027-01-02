@@ -496,6 +496,20 @@ def brisa():
     env = np.sin(np.pi * np.clip(t / 2.6, 0, 1)) ** 1.4 * (0.8 + 0.2 * np.sin(2 * np.pi * 0.9 * t))
     return (aire + 0.25 * alto) * env
 
+def agua_canilla():
+    # agua de canilla que cae sobre pelo y piso: caudal parejo con gorgoteo y salpicaduras; empalma en bucle (3,2 s)
+    n = int(SR * 3.2); m = int(SR * 0.2); t = np.arange(n + m) / SR
+    cuerpo = pasabanda(rng.standard_normal(n + m), 350, 2400); cuerpo /= np.max(np.abs(cuerpo))
+    brillo = pasabanda(rng.standard_normal(n + m), 2600, 7500); brillo /= np.max(np.abs(brillo))
+    vaiven = pasabanda(rng.standard_normal(n + m), 0.5, 7); vaiven /= np.max(np.abs(vaiven))
+    x = cuerpo * (0.62 + 0.25 * vaiven) + 0.34 * brillo * (0.6 - 0.3 * vaiven)
+    for _ in range(230):  # burbujas y gotas: tonos cortos que suben
+        i = int(rng.uniform(0, n + m - 2400)); f = rng.uniform(420, 1500); L = int(rng.uniform(500, 2200)); tt = np.arange(L) / SR
+        x[i:i + L] += np.sin(2 * np.pi * (f * tt + f * 5 * tt**2)) * np.exp(-tt * rng.uniform(90, 220)) * rng.uniform(0.05, 0.28)
+    k = np.linspace(0, 1, m)
+    y = x[:n].copy(); y[:m] = x[:m] * np.sqrt(k) + x[n:] * np.sqrt(1 - k)
+    return y
+
 def cepillo():
     # pasada suave de cerdas: dos cepilladas (ruido de cerdas con micro-chasquidos que barren) (1,3 s)
     n = int(SR * 1.3); t = np.arange(n) / SR; x = np.zeros(n)
@@ -689,7 +703,7 @@ def cuerdas_pulsadas():
     return np.fft.irfft(X / (1 + (fr / 4200) ** 2), n)
 
 
-EFECTOS = {"destapar": destapar, "olfatear": olfatear, "burbujeo": burbujeo, "ronroneo": ronroneo, "maullido": maullido, "bufido": bufido, "trino": trino, "cascabel": cascabel, "suspenso": suspenso, "taza-rota": taza_rota, "logro": logro, "elegante": elegante, "descenso": descenso, "calidez": calidez, "silbido-western": silbido_western, "viento": viento, "acorde-heroe": acorde_heroe, "radar": radar, "misterio": misterio, "grillo": grillo, "ultrasonido": ultrasonido, "cinta": cinta, "campo-fuerza": campo_fuerza, "subgrave": subgrave, "soldadura": soldadura, "zumbido-grave": zumbido_grave, "tension": tension, "lluvia-fuerte": lluvia_fuerte, "trueno": trueno, "chapoteo": chapoteo, "pasos-charco": pasos_charco, "piano-grave": piano_grave, "ladrido": ladrido, "arranque": arranque, "tambor": tambor, "olas": olas, "fuego": fuego, "mazo": mazo, "bocina-vapor": bocina_vapor, "percusion-egipcia": percusion_egipcia, "asombro": asombro, "caja-musica": caja_musica, "pad-calmo": pad_calmo, "lija": lija, "escaner": escaner, "cristal": cristal, "gota-blip": gota_blip, "brisa": brisa, "cepillo": cepillo, "piano-calido": piano_calido, "hoja-papel": hoja_papel, "pasos-pasto": pasos_pasto, "carga-energia": carga_energia, "resorte": resorte, "tictac-digital": tictac_digital, "notas-calmas": notas_calmas, "hielo-cruje": hielo_cruje, "alarma-suave": alarma_suave, "jadeo": jadeo, "arpegio-electrico": arpegio_electrico, "clics-nerviosos": clics_nerviosos, "acorde-sereno": acorde_sereno, "cuerdas-pulsadas": cuerdas_pulsadas}
+EFECTOS = {"destapar": destapar, "olfatear": olfatear, "burbujeo": burbujeo, "ronroneo": ronroneo, "maullido": maullido, "bufido": bufido, "trino": trino, "cascabel": cascabel, "suspenso": suspenso, "taza-rota": taza_rota, "logro": logro, "elegante": elegante, "descenso": descenso, "calidez": calidez, "silbido-western": silbido_western, "viento": viento, "acorde-heroe": acorde_heroe, "radar": radar, "misterio": misterio, "grillo": grillo, "ultrasonido": ultrasonido, "cinta": cinta, "campo-fuerza": campo_fuerza, "subgrave": subgrave, "soldadura": soldadura, "zumbido-grave": zumbido_grave, "tension": tension, "lluvia-fuerte": lluvia_fuerte, "trueno": trueno, "chapoteo": chapoteo, "pasos-charco": pasos_charco, "piano-grave": piano_grave, "ladrido": ladrido, "arranque": arranque, "tambor": tambor, "olas": olas, "fuego": fuego, "mazo": mazo, "bocina-vapor": bocina_vapor, "percusion-egipcia": percusion_egipcia, "asombro": asombro, "caja-musica": caja_musica, "pad-calmo": pad_calmo, "lija": lija, "escaner": escaner, "cristal": cristal, "gota-blip": gota_blip, "brisa": brisa, "agua-canilla": agua_canilla, "cepillo": cepillo, "piano-calido": piano_calido, "hoja-papel": hoja_papel, "pasos-pasto": pasos_pasto, "carga-energia": carga_energia, "resorte": resorte, "tictac-digital": tictac_digital, "notas-calmas": notas_calmas, "hielo-cruje": hielo_cruje, "alarma-suave": alarma_suave, "jadeo": jadeo, "arpegio-electrico": arpegio_electrico, "clics-nerviosos": clics_nerviosos, "acorde-sereno": acorde_sereno, "cuerdas-pulsadas": cuerdas_pulsadas}
 
 if __name__ == "__main__":
     carpeta = sys.argv[1]

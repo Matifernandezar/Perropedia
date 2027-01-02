@@ -120,7 +120,7 @@ export const VideoNutricion: React.FC<VideoProps> = ({ escenas, sincronia, audio
   const d = useDisposicion();
   const linea = useMemo(() => calcularLineaDeTiempo(escenas, sincronia, fps), [escenas, sincronia, fps]);
   const subtitulosPantalla = useMemo(() => aplicarReemplazos(linea.subtitulos, reemplazosSubtitulos), [linea.subtitulos, reemplazosSubtitulos]);
-  const destacadas = useMemo(() => palabrasDestacadas(subtitulosPantalla, subtitulosDestacados?.frases, normalizar), [subtitulosPantalla, subtitulosDestacados]);
+  const destacadas = useMemo(() => palabrasDestacadas(subtitulosPantalla, subtitulosDestacados, normalizar), [subtitulosPantalla, subtitulosDestacados]);
   // Subtítulos: entre escenario y cabeza si Lupe está en cuadro; más abajo si no.
   const ySubtitulo = (ms: number) => {
     const f = (ms / 1000) * fps;
@@ -170,7 +170,7 @@ export const VideoNutricion: React.FC<VideoProps> = ({ escenas, sincronia, audio
       {musica ? <MusicaFondo musica={musica} escenas={escenas} tramos={linea.escenas} subtitulos={linea.subtitulos} total={linea.total} /> : null}
       {acabado ? <Acabado vineta={typeof acabado === "object" ? acabado.vineta : 0.42} grano={typeof acabado === "object" ? acabado.grano : 0.09} /> : null}
       {mostrarSubtitulos ? (
-        <Subtitulos subtitulos={subtitulosPantalla} centroY={ySubtitulo} tamano={d.tamSubtitulo} anchoMax={d.anchoSubtitulo} banda={subtitulosBanda} colorActiva={colorSubtitulo} destacadas={destacadas} colorDestacada={subtitulosDestacados?.color} />
+        <Subtitulos subtitulos={subtitulosPantalla} centroY={ySubtitulo} tamano={d.tamSubtitulo} anchoMax={d.anchoSubtitulo} banda={subtitulosBanda} colorActiva={colorSubtitulo} destacadas={destacadas} />
       ) : null}
       {marcaDeAgua ? <MarcaDeAgua /> : null}
       {mostrarGuias ? <Guias /> : null}

@@ -6,6 +6,7 @@ Generado por `scripts/sfx-elevenlabs.mjs`. Para sumar uno: agregarlo a `scripts/
 |---|---|---|---|---|
 | `acorde-heroe` | Acorde épico de superhéroe (metales + timbal); cortarlo | 1.6 s | Sintético (`generar-sfx.py`) | — |
 | `acorde-sereno` | Acorde cálido que se abre despacio (alivio, solución, calma) | 3.0 s | Sintético (`generar-sfx.py`) | — |
+| `agua-canilla` | Agua de canilla que cae pareja sobre pelo y piso, con gorgoteo y salpicaduras (bucle sin costura) | 3.2 s | Sintético (`generar-sfx.py`) | — |
 | `alarma-suave` | Alarma sutil: dos pitidos redondos y limpios (límite superado, temperatura crítica) | 0.9 s | Sintético (`generar-sfx.py`) | — |
 | `ambiente-veterinaria` | Sala de espera de una veterinaria (ambiente) | 5.0 s | ElevenLabs (efectos) | Quiet veterinary clinic waiting room ambience, soft murmurs, distant dog bark, no music |
 | `arpegio-electrico` | Doce notas eléctricas que suben muy rápido (cosas que se encienden de a una: bigotes, luces, sensores) | 1.5 s | Sintético (`generar-sfx.py`) | — |

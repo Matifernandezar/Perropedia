@@ -2,6 +2,7 @@ import React, { useMemo } from "react";
 import type { Caption } from "@remotion/captions";
 import { AbsoluteFill, Sequence, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import { COLOR } from "../marca/tema";
+import type { FrasesDestacadas } from "../video/tipos";
 import { FUENTE_TEXTO } from "../marca/fuentes";
 
 export type PaginaSubtitulo = {
@@ -47,7 +48,7 @@ export const paginarSubtitulos = (subs: Caption[], maxCaracteres = MAX_CARACTERE
   });
 };
 
-const Pagina: React.FC<{ pagina: PaginaSubtitulo; tamano: number; anchoMax: number; banda?: boolean; colorActiva?: string; destacadas?: Set<number>; colorDestacada?: string }> = ({ pagina, tamano, anchoMax, banda, colorActiva = COLOR.lima, destacadas, colorDestacada = COLOR.celeste }) => {
+const Pagina: React.FC<{ pagina: PaginaSubtitulo; tamano: number; anchoMax: number; banda?: boolean; colorActiva?: string; destacadas?: Map<number, string> }> = ({ pagina, tamano, anchoMax, banda, colorActiva = COLOR.lima, destacadas }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const ms = pagina.desdeMs + (frame / fps) * 1000;
@@ -78,7 +79,7 @@ const Pagina: React.FC<{ pagina: PaginaSubtitulo; tamano: number; anchoMax: numb
           <span
             key={i}
             style={{
-              color: activa ? colorActiva : destacadas?.has(p.desdeMs) ? colorDestacada : COLOR.tinta,
+              color: destacadas?.get(p.desdeMs) ?? (activa ? colorActiva : COLOR.tinta),
               opacity: dicha ? 1 : 0.92,
               WebkitTextStroke: `${tamano * 0.16}px rgba(6,10,20,0.92)`,
               paintOrder: "stroke fill",
@@ -102,8 +103,7 @@ export const Subtitulos: React.FC<{
   anchoMax?: number;
   banda?: boolean; // banda oscura semitransparente detrás del texto (máx. 4 palabras por línea)
   colorActiva?: string; // color de la palabra que se está diciendo
-  destacadas?: Set<number>; // inicio (ms) de las palabras que van siempre resaltadas (frases clave)
-  colorDestacada?: string;
+  destacadas?: Map<number, string>; // inicio (ms) → color de las palabras que van siempre resaltadas (frases clave)
 }> = ({
   subtitulos,
   centroY,
@@ -112,7 +112,6 @@ export const Subtitulos: React.FC<{
   banda = false,
   colorActiva,
   destacadas,
-  colorDestacada,
 }) => {
   const { fps } = useVideoConfig();
   const paginas = useMemo(() => paginarSubtitulos(subtitulos, MAX_CARACTERES, banda ? 4 : MAX_PALABRAS), [subtitulos, banda]);
@@ -134,7 +133,7 @@ export const Subtitulos: React.FC<{
                 justifyContent: "center",
               }}
             >
-              <Pagina pagina={p} tamano={tamano} anchoMax={anchoMax} banda={banda} colorActiva={colorActiva} destacadas={destacadas} colorDestacada={colorDestacada} />
+              <Pagina pagina={p} tamano={tamano} anchoMax={anchoMax} banda={banda} colorActiva={colorActiva} destacadas={destacadas} />
             </div>
           </Sequence>
         );
@@ -145,16 +144,15 @@ export const Subtitulos: React.FC<{
 
 // Frases clave que van siempre resaltadas (p. ej. «caja de cartón»): devuelve el inicio (ms) de cada palabra que forma
 // parte de alguna de las `frases` (comparación sin tildes ni signos, palabra por palabra y en orden).
-export const palabrasDestacadas = (subs: Caption[], frases: string[] | undefined, normalizar: (s: string) => string): Set<number> => {
-  const set = new Set<number>();
-  if (!frases?.length) return set;
+export const palabrasDestacadas = (subs: Caption[], grupos: FrasesDestacadas | FrasesDestacadas[] | undefined, normalizar: (s: string) => string): Map<number, string> => {
+  const mapa = new Map<number, string>();
   const limpiar = (s: string) => normalizar(s).replace(/[^\p{L}\p{N} ]/gu, "").trim();
   const palabras = subs.map((c) => limpiar(c.text));
-  for (const frase of frases) {
+  for (const g of grupos ? [grupos].flat() : []) for (const frase of g.frases) {
     const partes = limpiar(frase).split(/\s+/).filter(Boolean);
     for (let i = 0; i + partes.length <= palabras.length; i++) {
-      if (partes.every((w, j) => palabras[i + j] === w)) for (let j = 0; j < partes.length; j++) set.add(subs[i + j].startMs);
+      if (partes.every((w, j) => palabras[i + j] === w)) for (let j = 0; j < partes.length; j++) mapa.set(subs[i + j].startMs, g.color ?? COLOR.celeste);
     }
   }
-  return set;
+  return mapa;
 };
