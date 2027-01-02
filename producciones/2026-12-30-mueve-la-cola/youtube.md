@@ -10,11 +10,13 @@ Alternativas:
 - Mirá para qué lado mueve la cola tu perro
 
 ## Descripción
-Una cola que se mueve no siempre es un saludo. Te mostramos cómo se ve la cola tensa, cómo se ve la amistosa y qué encontró un estudio italiano sobre el lado hacia el que se carga.
+¿Mueve la cola? No siempre te está saludando. 👀
 
-El lado es una tendencia medida con cámara en grupos chicos de perros: sirve para mirar con curiosidad, no para diagnosticar. Leé siempre al perro entero y, si se pone tieso, dale espacio.
+Alta, dura y vibrando cortito es tensión. Suelta, a media altura y con todo el cuerpo, es otra cosa. Y hay una pista que casi nadie mira: para qué lado va.
 
-Si tu perro gruñe, muerde o cambió de conducta de golpe, consultá con un veterinario.
+👇 Miralo desde atrás y contanos: ¿tu perro la mueve más a la derecha (A) o a la izquierda (B)?
+
+Ojo: el lado es una tendencia medida en grupos chicos de perros. Sirve para mirar con curiosidad, no para diagnosticar. Leé siempre al perro entero y, si se pone duro, dale espacio. Si gruñe, muerde o cambió de conducta de golpe, consultá con un veterinario.
 
 Fuentes:
 - Siniscalchi et al., 2018, Animals: https://pmc.ncbi.nlm.nih.gov/articles/PMC6116041/
@@ -26,6 +28,25 @@ Fuentes:
 Contenido educativo. No reemplaza la consulta con un veterinario.
 
 #Shorts #perros #perropedia
+
+## Instagram
+Mueve la cola, pero NO quiere que lo toques. 🐕
+
+Alta, dura y vibrando cortito = tensión.
+Suelta, a media altura y con todo el cuerpo = otra cosa.
+
+Y hay una pista que casi nadie mira: para qué lado va. 👀
+
+Miralo desde atrás y contanos:
+🅰️ Derecha
+🅱️ Izquierda
+
+El lado es una tendencia medida en grupos chicos de perros, no un diagnóstico. Leé siempre al perro entero y, si se pone duro, dale espacio.
+
+Fuentes: Quaranta et al. 2007 y Siniscalchi et al. 2013 (Current Biology), Siniscalchi et al. 2018 (Animals), Leonetti et al. 2024 (Biology Letters), PetMD.
+Contenido educativo. No reemplaza la consulta con un veterinario.
+
+#perros #perropedia #comportamientocanino #lenguajecanino #mascotas
 
 ## Etiquetas
 perros, comportamiento canino, lenguaje corporal del perro, por qué los perros mueven la cola, cola del perro, perro tenso, curiosidades de perros
