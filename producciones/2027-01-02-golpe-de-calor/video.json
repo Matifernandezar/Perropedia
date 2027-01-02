@@ -86,7 +86,12 @@
     "entradaSeg": 0.4,
     "salidaSeg": 2
   },
-  "pausas": [],
+  "pausas": [
+    {
+      "enSeg": 70.52,
+      "duracionSeg": 2.4
+    }
+  ],
   "subtitulosDestacados": [
     {
       "color": "#F0532D",
