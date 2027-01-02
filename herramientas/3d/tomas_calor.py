@@ -195,8 +195,8 @@ class CaraCalor(Plaza):
         k = tr(t, 0, 5.4)
         an = np.radians(-54 - 46 * k)
         c = self.D.en_cabeza((0.62, 0, -0.16))
-        R = 13.2 - 4.4 * tr(t, 2.0, 4.8)
-        self.cam((c[0] + R * np.cos(an), c[1] + R * np.sin(an), 4.9 - 1.0 * k), c + A(-0.15 - 0.15 * k, 0, -0.20 - 0.32 * tr(t, 2.0, 4.8)), 66, foco=self.D.en_cabeza((1.1, -0.15, -0.2)), f=6)
+        R = 13.2 - 3.5 * tr(t, 2.0, 4.8)
+        self.cam((c[0] + R * np.cos(an), c[1] + R * np.sin(an), 4.9 - 1.0 * k), c + A(-0.15 + 0.16 * k, 0, -0.20 - 0.32 * tr(t, 2.0, 4.8)), 66, foco=self.D.en_cabeza((1.1, -0.15, -0.2)), f=6)
 
 
 class Tambalea(Plaza):
@@ -210,8 +210,8 @@ class Tambalea(Plaza):
         q = (1 - k) * tr(t, 0.1, 0.5)
         v = np.sin(PI2 * 0.62 * t)
         S["eje"] = 0.05
-        S["vuelta"] = 6.5 * q * v
-        S["pose"]["cab"] = S["pose"]["cab"] + A(0, 0.13 * q * np.sin(PI2 * 0.62 * t + 0.7), -0.10 * q)
+        S["vuelta"] = 9.0 * q * v
+        S["pose"]["cab"] = S["pose"]["cab"] + A(0, 0.20 * q * np.sin(PI2 * 0.62 * t + 0.7), -0.10 * q)
         S["cab"][2] += 8 * q * np.sin(PI2 * 0.62 * t + 1)
         for g_, n, f in (("manos", "I", 0.15), ("manos", "D", 0.75)):  # pasitos cruzados para no caerse
             w = np.sin(np.pi * np.clip((t - f) / 0.45, 0, 1))

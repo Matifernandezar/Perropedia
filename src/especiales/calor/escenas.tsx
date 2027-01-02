@@ -53,7 +53,7 @@ export const Gancho: React.FC = () => {
       <Plano clip="celular" en={no} hasta={enfria} tramos={[[no, 0], [guarda, 45], [guarda + 60, 75]]} />
       <Plano clip="agua" en={enfria} c0={50} zoom={1.12} foco={[620, 760]} />
       <BordeAlarma fuerza={0.6 * tramoK(f, 6, 30) * (1 - tramoK(f, guarda - 6, guarda))} color="240,83,45" />
-      <CalloutLuz de={[640, 1395]} a={[740, 1235]} texto="CALOR EN EL PISO" color={ALERTA} desde={10} hasta={no - 10} tamano={44} />
+      <CalloutLuz de={[900, 1330]} a={[790, 1165]} texto="CALOR EN EL PISO" color={ALERTA} desde={10} hasta={no - 10} tamano={44} />
       <ChipLuz texto={<span style={fila}><Guardar color={PASO} />GUARDÁ <Tinta c={PASO}>ESTE VIDEO</Tinta></span>} y={290} desde={guarda + 2} hasta={enfria - 6} color={PASO} tamano={60} />
       <ChipLuz texto={<><Tinta c={PASO}>ENFRIÁ</Tinta> PRIMERO</>} y={285} desde={enfria + 2} color={PASO} tamano={66} />
       <ChipLuz texto="TRASLADÁ DESPUÉS" y={405} desde={enfria + 12} color={ACERO} tamano={48} />
@@ -98,9 +98,9 @@ export const Senales: React.FC = () => {
       <Plano clip="cara_calor" hasta={corte} tramos={[[0, 0], [baba, 92], [enc + 4, 134], [Math.max(enc + 30, corte), 172]]} />
       <Plano clip="tambalea" en={corte} ida={95} />
       <BordeAlarma fuerza={0.55 * tramoK(f, jad - 6, jad + 4)} color="240,83,45" />
-      <CalloutLuz de={[650, 1010]} a={[260, 300]} numero={1} texto="JADEO FUERTE" color={ALERTA} desde={jad} hasta={baba - 4} tamano={48} />
-      <CalloutLuz de={[655, 1180]} a={[260, 300]} numero={2} texto="BABA ESPESA" color={ALERTA} desde={baba} hasta={enc - 4} tamano={48} />
-      <CalloutLuz de={[760, 905]} a={[300, 300]} numero={3} texto="ENCÍAS MUY ROJAS" color={ALERTA} desde={enc} hasta={corte - 8} tamano={48} />
+      <CalloutLuz de={[738, 1130]} a={[812, 300]} numero={1} texto="JADEO FUERTE" color={ALERTA} desde={jad} hasta={baba - 4} tamano={48} />
+      <CalloutLuz de={[600, 1175]} a={[262, 1290]} numero={2} texto="BABA ESPESA" color={ALERTA} desde={baba} hasta={enc - 4} tamano={48} />
+      <CalloutLuz de={[745, 870]} a={[765, 300]} numero={3} texto="ENCÍAS MUY ROJAS" color={ALERTA} desde={enc} hasta={corte - 8} tamano={48} />
       <ChipLuz texto={<><Tinta c={ALERTA}>4</Tinta> · TAMBALEO / SE ECHA</>} y={320} desde={tam} color={ALERTA} tamano={56} />
       {[jad, baba, enc, tam].map((d) => (
         <Sfx key={d} archivo="radar" en={d} volumen={0.2} duracion={20} />
@@ -255,7 +255,6 @@ const Botella: React.FC<{ color: string; llena?: boolean }> = ({ color, llena = 
 );
 
 // ---------- 10. cierre: pregunta y placa ----------
-const RED_Y = 1030; // altura de la primera red en la placa
 export const Cierre: React.FC = () => {
   const f = useCurrentFrame();
   const [agua, con] = [useMomento("agua", 0.3), useMomento("Contanos", 0.5)];
@@ -273,10 +272,10 @@ export const Cierre: React.FC = () => {
       <PlacaFinal desde={con} titulo="¿Salís a pasear con *agua fresca*?" tamanoTitulo={70} bajada="Comentá y compartilo" aviso="Contenido informativo · No reemplaza la consulta veterinaria" fondo={0.84} />
       {f >= con ? (
         <>
-          <Aparecer desde={con + 20} x={830} y={RED_Y} tipo="pop">
-            <IconoCompartir tam={104} color={AMBAR} />
+          <Aparecer desde={con + 20} x={868} y={682} tipo="pop">
+            <IconoCompartir tam={88} color={AMBAR} />
           </Aparecer>
-          <Aparecer desde={con + 34} x={540} y={RED_Y + 330} tipo="sube">
+          <Aparecer desde={con + 34} x={540} y={1215} tipo="sube">
             <div style={{ display: "flex", gap: 28 }}>
               <IconoRed red="tiktok" tam={72} />
               <IconoRed red="facebook" tam={72} />
