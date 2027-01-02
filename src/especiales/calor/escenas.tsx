@@ -261,7 +261,7 @@ export const Cierre: React.FC = () => {
   return (
     <AbsoluteFill>
       <AbsoluteFill style={f >= con ? { filter: `blur(${14 * tramoK(f, con, con + 8)}px)`, scale: String(1 + 0.06 * tramoK(f, con, con + 8)) } : undefined}>
-        <Plano clip="cierre" ida={95} golpe={false} />
+        <Plano clip="cierre" golpe={false} tramos={[[0, 36], [agua, 76], [con, 114], [con + 130, 149]]} />
       </AbsoluteFill>
       {f < con + 8 ? (
         <AbsoluteFill style={{ opacity: 1 - tramoK(f, con, con + 8) }}>
