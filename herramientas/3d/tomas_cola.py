@@ -121,6 +121,44 @@ class Retira(Vereda):
         self.cam((4.4 + 0.3 * z, -19.5 - 1.6 * z, 4.0), (2.1 - 1.5 * z, 0, 4.4 - 0.3 * z), 35.5, f=5)
 
 
+class Portada(Vereda):
+    """Portada del episodio: duro, de reojo, con la cola bien visible y la mano que llega. Cada cuadro es un encuadre (se exporta uno solo)."""
+    seg = 0.2
+    X0 = 0.7  # corrido por la vereda: lejos del árbol
+    ENCUADRES = (dict(mano=(3.85, -4.5, 4.9), gm=150, cam=(4.75, -15.6, 4.4), ve=(1.08, -0.4, 7.35), lente=44),
+                 dict(mano=(3.95, -4.3, 4.95), gm=152, cam=(5.0, -16.2, 4.9), ve=(1.38, -0.4, 6.15), lente=44))
+
+    def armar(self):
+        super().armar()
+        x = self.X0
+        pared = X.mat_ruido("revoque_portada", (0.022, 0.135, 0.160), (0.034, 0.185, 0.210), 0.8, 0.92, 0.3)  # petróleo: el dorado del perro resalta
+        for o in e.bpy.data.objects:
+            if o.type != "MESH":
+                continue
+            m = [s.material.name for s in o.material_slots if s.material]
+            y = float(np.mean([(o.matrix_world @ e.Vector(c)).y for c in o.bound_box]))
+            if any(n.startswith("revoque") for n in m):
+                for s in o.material_slots:
+                    s.material = pared
+            elif 13 < y < 17.6 and not any(n.startswith("zocalo") for n in m):
+                o.hide_render = True  # puerta, ventana y macetas: pared lisa detrás del título y de la cola
+        e.luz_area((x + 7.5, -13, 10), (x + 1.5, -1, 5), 5, 1500, P.CALIDA, visible=False)
+        e.luz_area((x - 7, 8, 10), (x - 1, 0, 6), 4, 3200, P.FRIA, visible=False)
+
+    def cuadro(self, i):
+        q, d = self.ENCUADRES[i % len(self.ENCUADRES)], A(self.X0, 0, 0)
+        S = neutro("alerta", pos=tuple(d), giro=-40)
+        tieso(S, 0.07)
+        S["cola"]["barrido"] = 0.10
+        S["cab"][1] -= 22
+        S["ojos"].update(abre=1.0, blanco=0.9)
+        S["orejas"] = 0.25
+        S["mirar"] = tuple(d + A(9.0, -5.0, 4.6))
+        actuar(self.D, S)
+        self.m.poner(tuple(d + A(*q["mano"])), q["gm"], 2)
+        self.cam(tuple(d + A(*q["cam"])), tuple(d + A(*q["ve"])), q["lente"], f=3.2)
+
+
 # ---------- living: el saludo ----------
 class Saludo(TomaPerro):
     """Recibe a su humano: mano en el pecho, cola suelta, boca abierta."""
@@ -393,5 +431,5 @@ class Colas(TomaPerro):
         self.cam((x + 2.4, -20, 6.2), (x + 1.1, 0, 4.7), 46, foco=(x + 1.0, -0.5, 4.8), f=7)
 
 
-TOMAS = dict(gancho=Gancho, detalle=ColaDetalle, tieso=Tieso, retira=Retira, saludo=Saludo, cuerpo=CuerpoEntero, lado=Lado, llega=Llega, bari=Bari,
+TOMAS = dict(portada=Portada, gancho=Gancho, detalle=ColaDetalle, tieso=Tieso, retira=Retira, saludo=Saludo, cuerpo=CuerpoEntero, lado=Lado, llega=Llega, bari=Bari,
              bhumano=BariHumano, bperro=BariPerro, cerebro=Cerebro, pantalla=PantallaPerro, ansioso=Ansioso, colas=Colas)

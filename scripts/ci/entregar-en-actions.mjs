@@ -93,7 +93,9 @@ const entregarVideo = async (nombre) => {
   if (!informe?.mp4 || !fs.existsSync(rutas.mp4)) throw new Error("no se generó el MP4");
   const c = informe.control;
   if (c?.verificado && !c.ok) throw new Error(`el MP4 no pasó el control: ${c.problemas.join("; ")}`);
-  const portada = primerCuadro(path.join(rutas.qa, "cuadros"), path.join(os.tmpdir(), `${nombre}-portada.png`));
+  // La portada propia (producciones/<video>/portada.png) manda; si no hay, el primer cuadro del video.
+  const propia = path.join(rutas.dir, "portada.png");
+  const portada = fs.existsSync(propia) ? propia : primerCuadro(path.join(rutas.qa, "cuadros"), path.join(os.tmpdir(), `${nombre}-portada.png`));
   const youtube = fs.existsSync(rutas.youtube) ? fs.readFileSync(rutas.youtube, "utf8") : "";
   const notas = [
     "**Video listo para descargar. No se publicó en ninguna red**: bajalo y subilo vos con el título y la descripción de abajo.",

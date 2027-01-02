@@ -32,3 +32,6 @@ perros, comportamiento canino, lenguaje corporal del perro, por qué los perros 
 
 ## Comentario fijado
 ¿Tu perro la mueve más a la derecha (A) o a la izquierda (B)? Miralo desde atrás y contanos 👇
+
+## Portada
+`portada.png` (1080×1920): «NO LO TOQUES · aunque mueva la cola». Composición `Portada-Cola`. El título y la cara quedan dentro del recorte de la grilla de Instagram.

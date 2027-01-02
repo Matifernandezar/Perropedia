@@ -36,8 +36,9 @@ export const PortadaShort: React.FC<{
   top?: number; // dónde empieza el bloque del título
   chipY?: number;
   marca?: boolean; // marca de agua del canal
+  velo?: number; // cuánto se oscurece detrás del título (1 = normal; menos si el fondo ya es oscuro)
   children?: React.ReactNode; // encima del fondo, debajo de los textos
-}> = ({ fondo, titulo, bajada, serie, parte, chip, acento = "#FFC53D", tamano = 150, top = 200, chipY = 1420, marca = true, children }) => {
+}> = ({ fondo, titulo, bajada, serie, parte, chip, acento = "#FFC53D", tamano = 150, top = 200, chipY = 1420, marca = true, velo = 1, children }) => {
   const renglones = partirTitulo(titulo);
   const sombraBase = [...contorno(Math.max(4, tamano * 0.045)), `0 ${tamano * 0.08}px ${tamano * 0.12}px rgba(0,0,0,0.65)`];
   return (
@@ -45,7 +46,7 @@ export const PortadaShort: React.FC<{
       {fondo}
       {children}
       {/* velo arriba para que el título se lea sobre cualquier fondo, y viñeta abajo */}
-      <AbsoluteFill style={{ background: `linear-gradient(180deg, rgba(8,12,26,0.82) 0%, rgba(8,12,26,0.5) ${((top + tamano * (renglones.length + 1.2)) / 1920) * 100}%, rgba(8,12,26,0) ${((top + tamano * (renglones.length + 2.4)) / 1920) * 100}%)` }} />
+      <AbsoluteFill style={{ opacity: velo, background: `linear-gradient(180deg, rgba(8,12,26,0.82) 0%, rgba(8,12,26,0.5) ${((top + tamano * (renglones.length + 1.2)) / 1920) * 100}%, rgba(8,12,26,0) ${((top + tamano * (renglones.length + 2.4)) / 1920) * 100}%)` }} />
       <AbsoluteFill style={{ background: "radial-gradient(ellipse 85% 70% at 50% 55%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.5) 100%)" }} />
       <div style={{ position: "absolute", left: 50, right: 50, top, display: "flex", flexDirection: "column", alignItems: "center", gap: 18 }}>
         {serie && (
