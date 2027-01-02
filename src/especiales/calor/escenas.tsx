@@ -91,14 +91,14 @@ export const Contexto: React.FC = () => {
 // ---------- 3. señales ----------
 export const Senales: React.FC = () => {
   const f = useCurrentFrame();
-  const [jad, baba, enc, tam] = [useMomento("jadeo", 0.3), useMomento("baba", 0.47), useMomento("encías", 0.58), useMomento("tambaleo", 0.74)];
+  const [jad, baba, enc, tam, echa] = [useMomento("jadeo", 0.3), useMomento("baba", 0.47), useMomento("encías", 0.58), useMomento("tambaleo", 0.74), useMomento("echa", 0.82)];
   const corte = tam - 3;
   return (
     <AbsoluteFill>
       <Plano clip="cara_calor" hasta={corte} tramos={[[0, 0], [baba, 92], [enc + 4, 134], [Math.max(enc + 30, corte), 172]]} />
-      <Plano clip="tambalea" en={corte} ida={95} />
+      <Plano clip="tambalea" en={corte} tramos={[[corte, 14], [echa - 6, 40], [echa + 24, 82], [echa + 60, 113]]} />
       <BordeAlarma fuerza={0.55 * tramoK(f, jad - 6, jad + 4)} color="240,83,45" />
-      <CalloutLuz de={[735, 1215]} a={[812, 300]} numero={1} texto="JADEO FUERTE" color={ALERTA} desde={jad} hasta={baba - 4} tamano={48} />
+      <CalloutLuz de={[700, 1180]} a={[812, 300]} numero={1} texto="JADEO FUERTE" color={ALERTA} desde={jad} hasta={baba - 4} tamano={48} />
       <CalloutLuz de={[510, 1165]} a={[262, 1290]} numero={2} texto="BABA ESPESA" color={ALERTA} desde={baba} hasta={enc - 4} tamano={48} />
       <CalloutLuz de={[655, 880]} a={[765, 300]} numero={3} texto="ENCÍAS MUY ROJAS" color={ALERTA} desde={enc} hasta={corte - 8} tamano={48} />
       <ChipLuz texto={<><Tinta c={ALERTA}>4</Tinta> · TAMBALEO / SE ECHA</>} y={320} desde={tam} color={ALERTA} tamano={56} />
@@ -119,8 +119,8 @@ export const Regla: React.FC = () => {
         <Pildora color={PASO} tamano={60} texto={<>CASOS LEVES: <Contador valor={97} desde={2} duracion={16} estilo={{ color: PASO }} /><Tinta c={PASO}> %</Tinta></>} />
       </Aparecer>
       <ChipLuz texto="SOBREVIVE · actuá temprano" y={410} desde={12} hasta={enf - 20} color={PASO} tamano={42} />
-      <ChipLuz texto={<><Tinta c={PASO}>1°</Tinta> ENFRIÁ</>} y={290} desde={enf + 2} color={PASO} tamano={76} />
-      <ChipLuz texto={<><Tinta c={ACERO}>2°</Tinta> TRASLADÁ</>} y={430} desde={tras + 2} color={ACERO} tamano={76} />
+      <ChipLuz texto={<><Tinta c={PASO}>1°</Tinta> ENFRIÁ</>} x={290} y={300} desde={enf + 2} color={PASO} tamano={56} />
+      <ChipLuz texto={<><Tinta c={ACERO}>2°</Tinta> TRASLADÁ</>} x={726} y={300} desde={tras + 2} color={ACERO} tamano={56} />
       <Sfx archivo="gota-blip" en={enf} volumen={0.34} />
       <Sfx archivo="motor" en={enf + 18} volumen={0.1} duracion={34} />
     </AbsoluteFill>
