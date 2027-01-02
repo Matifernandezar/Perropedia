@@ -265,8 +265,8 @@ export const Cierre: React.FC = () => {
       </AbsoluteFill>
       {f < con + 8 ? (
         <AbsoluteFill style={{ opacity: 1 - tramoK(f, con, con + 8) }}>
-          <OpcionPildora x={540} y={300} desde={Math.max(0, agua - 28)} texto="SIEMPRE LLEVO AGUA" color={PASO} ancho={760} icono={<Botella color={PASO} />} />
-          <OpcionPildora x={540} y={440} desde={Math.max(6, agua - 12)} texto="A VECES ME OLVIDO" color={AMBAR} ancho={760} icono={<Botella color={AMBAR} llena={false} />} />
+          <OpcionPildora x={540} y={225} desde={Math.max(0, agua - 28)} texto="SIEMPRE LLEVO AGUA" color={PASO} ancho={760} icono={<Botella color={PASO} />} />
+          <OpcionPildora x={540} y={358} desde={Math.max(6, agua - 12)} texto="A VECES ME OLVIDO" color={AMBAR} ancho={760} icono={<Botella color={AMBAR} llena={false} />} />
         </AbsoluteFill>
       ) : null}
       <PlacaFinal desde={con} titulo="¿Salís a pasear con *agua fresca*?" tamanoTitulo={70} bajada="Comentá y compartilo" aviso="Contenido informativo · No reemplaza la consulta veterinaria" fondo={0.84} />
